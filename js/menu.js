@@ -1,9 +1,10 @@
 // ==========================================================================
-// menu.js — Full Food Menu Filtering, Search & Quote Shortlist
+// menu.js — Full Food Menu Page (food-menu.html)
+// Supports URL ?category= filtering, search, and localStorage Quote Shortlist.
 // ==========================================================================
 
-import { ICONS, escapeHtml, state } from './store.js';
-import { renderContactShortlist } from './contact.js';
+import { MEAL_CATEGORIES } from './data.js';
+import { ICONS, escapeHtml, persistShortlist, state } from './store.js';
 
 export function renderFullMenuPage() {
   const container = document.getElementById('menu-items-container');
@@ -28,7 +29,7 @@ export function renderFullMenuPage() {
     return true;
   });
 
-  // Update active button states for Meal, Cuisine, and Dietary filters
+  // Update active states for Meal, Cuisine, and Dietary filters
   document.querySelectorAll('[data-menu-cat]').forEach((btn) => {
     const active = btn.getAttribute('data-menu-cat') === state.menuCategory;
     btn.classList.toggle('active', active);
@@ -45,7 +46,7 @@ export function renderFullMenuPage() {
     btn.classList.toggle('active-dark', active);
   });
 
-  // Sync search clear button and count bar
+  // Sync search clear button & dish count
   const searchInput = document.getElementById('menu-search-input');
   if (searchInput instanceof HTMLInputElement && searchInput.value !== state.menuSearch) {
     searchInput.value = state.menuSearch;
@@ -68,7 +69,7 @@ export function renderFullMenuPage() {
   const resetBtn = document.getElementById('menu-reset-btn');
   if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilters);
 
-  // Update Shortlist Banner
+  // Update Shortlist Banner (links straight to index.html#contact)
   const banner = document.getElementById('menu-shortlist-banner');
   if (banner) {
     if (state.shortlist.length === 0) {
@@ -87,7 +88,7 @@ export function renderFullMenuPage() {
         </div>
         <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
           <button type="button" data-action="clear-shortlist" style="background:none;border:none;font-size:12px;font-weight:500;color:var(--text-600);">Clear</button>
-          <button type="button" class="btn btn-primary" data-action="go-contact">Request Quote for Selected</button>
+          <a href="/index.html#contact" class="btn btn-primary">Request Quote for Selected</a>
         </div>
       `;
     }
@@ -149,6 +150,13 @@ export function renderFullMenuPage() {
 }
 
 export function initMenuSection() {
+  // Check URL query param (?category=Breakfast, Lunch, etc.)
+  const params = new URLSearchParams(window.location.search);
+  const urlCat = params.get('category');
+  if (urlCat && MEAL_CATEGORIES.includes(urlCat)) {
+    state.menuCategory = urlCat;
+  }
+
   document.addEventListener('click', (e) => {
     const target = e.target;
     if (!(target instanceof Element)) return;
@@ -181,8 +189,8 @@ export function initMenuSection() {
       state.shortlist = state.shortlist.includes(dishName)
         ? state.shortlist.filter((d) => d !== dishName)
         : [...state.shortlist, dishName];
+      persistShortlist();
       renderFullMenuPage();
-      renderContactShortlist();
       return;
     }
 
@@ -201,8 +209,8 @@ export function initMenuSection() {
       renderFullMenuPage();
     } else if (action === 'clear-shortlist') {
       state.shortlist = [];
+      persistShortlist();
       renderFullMenuPage();
-      renderContactShortlist();
     }
   });
 
@@ -213,4 +221,6 @@ export function initMenuSection() {
       renderFullMenuPage();
     }
   });
+
+  renderFullMenuPage();
 }

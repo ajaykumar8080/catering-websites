@@ -28,6 +28,18 @@ export default defineConfig(() => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          home: path.resolve(__dirname, 'index.html'),
+          services: path.resolve(__dirname, 'services.html'),
+          foodMenu: path.resolve(__dirname, 'food-menu.html'),
+          gallery: path.resolve(__dirname, 'gallery.html'),
+          aboutUs: path.resolve(__dirname, 'about-us.html'),
+          admin: path.resolve(__dirname, 'admin.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

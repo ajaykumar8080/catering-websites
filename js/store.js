@@ -1,5 +1,5 @@
 // ==========================================================================
-// store.js — Shared App State, LocalStorage & Helper Utilities
+// store.js — Shared App State, LocalStorage & WhatsApp Message Builders
 // ==========================================================================
 
 import {
@@ -13,6 +13,7 @@ export const STORAGE_KEYS = {
   menu: 'flavorland_menu_v1',
   services: 'flavorland_services_v2',
   enquiries: 'flavorland_enquiries_v1',
+  shortlist: 'flavorland_shortlist_v1',
 };
 
 // Safely escape user-provided text before inserting into HTML
@@ -65,8 +66,12 @@ export const ICONS = {
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
   search:
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+  phone:
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   whatsapp:
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
+  whatsappLogo:
+    '<svg width="28" height="28" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.47 1.72 6.41L3.1 29.06l6.82-1.79a12.76 12.76 0 0 0 6.08 1.54h.01c7.06 0 12.8-5.74 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05A12.73 12.73 0 0 0 16.004 3.2Zm0 23.44h-.01a10.6 10.6 0 0 1-5.41-1.48l-.39-.23-4.05 1.06 1.08-3.95-.25-.4a10.6 10.6 0 0 1-1.63-5.64c0-5.86 4.77-10.63 10.65-10.63 2.84 0 5.51 1.11 7.52 3.12a10.56 10.56 0 0 1 3.12 7.52c0 5.87-4.78 10.63-10.63 10.63Zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.15 3.09 1.31 3.31.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37Z"/></svg>',
   edit:
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></svg>',
   trash:
@@ -81,19 +86,20 @@ export const ICONS = {
     '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
 };
 
-// Shared App State
+// Shared App State (synced across all HTML pages via localStorage)
 export const state = {
-  view: 'home', // 'home' | 'services' | 'menu' | 'gallery' | 'about' | 'admin'
+  view: document.body?.dataset?.page || 'home',
   mobileOpen: false,
+  waWidgetOpen: false,
 
   // Data persisted in localStorage
   menuItems: loadStore(STORAGE_KEYS.menu, INITIAL_MENU_ITEMS),
   services: loadStore(STORAGE_KEYS.services, INITIAL_SERVICES),
   enquiries: loadStore(STORAGE_KEYS.enquiries, INITIAL_ENQUIRIES),
+  shortlist: loadStore(STORAGE_KEYS.shortlist, []),
   servicesCustomized: hasStoredData(STORAGE_KEYS.services),
 
-  // Quote shortlist & Contact state
-  shortlist: [],
+  // Contact state
   prefilledService: INITIAL_SERVICES[0].title,
   quoteIndex: 0,
 
@@ -122,24 +128,44 @@ export function persistAll() {
   saveStore(STORAGE_KEYS.menu, state.menuItems);
   saveStore(STORAGE_KEYS.services, state.services);
   saveStore(STORAGE_KEYS.enquiries, state.enquiries);
+  saveStore(STORAGE_KEYS.shortlist, state.shortlist);
 }
 
-// Build a pre-filled WhatsApp enquiry URL
-export function buildWhatsappLink(data = {}) {
+export function persistShortlist() {
+  saveStore(STORAGE_KEYS.shortlist, state.shortlist);
+}
+
+// Build a pre-filled WhatsApp enquiry link asking about a specific catering service
+export function buildServiceWhatsappLink(serviceTitle, recipientDigits, recipientName) {
+  const digits = recipientDigits || COMPANY_INFO.primaryWhatsappDigits;
+  const greeting = recipientName
+    ? `Hello ${recipientName},`
+    : 'Hello Flavor Land Food Solutions,';
+  const lines = [
+    greeting,
+    `I would like to enquire about *${serviceTitle}* services.`,
+    'Please share your Veg / Non-Veg menu options, per-plate pricing, and availability.',
+  ];
+  return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
+}
+
+// Build a pre-filled WhatsApp enquiry link from Contact Form details
+export function buildWhatsappLink(data = {}, recipientDigits) {
+  const digits = recipientDigits || COMPANY_INFO.primaryWhatsappDigits;
+  const service = data.serviceType || state.prefilledService;
   const lines = [
     'Hello Flavor Land Food Solutions,',
-    `Name: ${data.name || 'Prospective Client'}`,
+    `I would like to enquire about *${service}* services.`,
+    data.name ? `Name: ${data.name}` : null,
     data.phone ? `Phone: ${data.phone}` : null,
-    `Service: ${data.serviceType || state.prefilledService}`,
     data.eventDate ? `Event / Start Date: ${data.eventDate}` : null,
     data.guestCount ? `Estimated Guests: ${data.guestCount}` : null,
     data.selectedDishes && data.selectedDishes.length > 0
-      ? `Selected Dishes: ${data.selectedDishes.join(', ')}`
+      ? `Shortlisted Dishes: ${data.selectedDishes.join(', ')}`
       : null,
-    data.message ? `Notes: ${data.message}` : null,
+    data.message ? `Details: ${data.message}` : null,
+    'Please share your menu options and catering quotation.',
   ].filter(Boolean);
 
-  return `https://wa.me/${COMPANY_INFO.primaryWhatsappDigits}?text=${encodeURIComponent(
-    lines.join('\n')
-  )}`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
 }

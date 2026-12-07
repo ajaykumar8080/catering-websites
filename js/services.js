@@ -5,15 +5,16 @@
 import { IMAGES } from './data.js';
 import { ICONS, escapeHtml, state } from './store.js';
 
-// Render all active services on the Full Services page (#view-services)
+// Render all active services on services.html
 export function renderFullServicesPage() {
   const grid = document.getElementById('services-full-grid');
   if (!grid) return;
 
   const activeServices = state.services.filter((s) => s.active);
   grid.innerHTML = activeServices
-    .map(
-      (srv) => `
+    .map((srv) => {
+      const enquireHref = `/index.html?service=${encodeURIComponent(srv.title)}#contact`;
+      return `
         <article class="service-card">
           <div class="card-media">
             <img src="${escapeHtml(srv.image || IMAGES.heroBuffet)}" alt="${escapeHtml(srv.title)}" referrerpolicy="no-referrer" />
@@ -43,15 +44,15 @@ export function renderFullServicesPage() {
 
             <div class="card-footer-row">
               <span class="capacity-text tabular-nums truncate">${escapeHtml(srv.capacity)}</span>
-              <button type="button" class="link-action" data-enquire-service="${escapeHtml(srv.title)}">
+              <a href="${enquireHref}" class="link-action">
                 <span>Enquire</span>
                 ${ICONS.arrowUpRight}
-              </button>
+              </a>
             </div>
           </div>
         </article>
-      `
-    )
+      `;
+    })
     .join('');
 }
 
@@ -67,7 +68,7 @@ export function syncCustomServicesToDOM() {
     homeGrid.innerHTML = activeServices
       .map(
         (srv) => `
-          <button type="button" class="service-card" data-action="open-services">
+          <a href="/services.html" class="service-card">
             <div class="card-media">
               <img src="${escapeHtml(srv.image || IMAGES.heroBuffet)}" alt="${escapeHtml(srv.title)}" referrerpolicy="no-referrer" />
             </div>
@@ -79,7 +80,7 @@ export function syncCustomServicesToDOM() {
               </div>
               <h3 class="service-title">${escapeHtml(srv.title)}</h3>
             </div>
-          </button>
+          </a>
         `
       )
       .join('');
@@ -91,7 +92,7 @@ export function syncCustomServicesToDOM() {
       .slice(0, 7)
       .map(
         (srv) =>
-          `<li><button type="button" class="footer-link" data-action="open-services">${escapeHtml(srv.title)}</button></li>`
+          `<li><a href="/services.html" class="footer-link">${escapeHtml(srv.title)}</a></li>`
       )
       .join('');
   }

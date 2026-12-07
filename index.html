@@ -31,19 +31,15 @@
     <link rel="stylesheet" href="/css/style.css" />
   </head>
 
-  <body>
+  <body data-page="home">
     <!-- ===================================================================
          HEADER / TOP NAVIGATION BAR
+         Each link opens its own dedicated HTML file for proper Back history.
          =================================================================== -->
     <header class="site-header">
       <div class="container header-inner">
-        <!-- Brand Logo (Click to return Home) -->
-        <button
-          type="button"
-          class="brand-btn"
-          data-nav-view="home"
-          aria-label="Flavor Land Food Solutions Home"
-        >
+        <!-- Brand Logo -->
+        <a href="/index.html" class="brand-btn" aria-label="Flavor Land Food Solutions Home">
           <svg
             viewBox="0 0 64 56"
             fill="none"
@@ -82,22 +78,20 @@
             />
           </svg>
           <span class="brand-wordmark">Flavor Land</span>
-        </button>
+        </a>
 
         <!-- Desktop Navigation Links -->
         <nav class="nav-desktop" aria-label="Main navigation">
-          <button type="button" class="nav-link" data-nav-view="services">Services</button>
-          <button type="button" class="nav-link" data-nav-view="menu">Food Menu</button>
-          <button type="button" class="nav-link" data-nav-view="gallery">Gallery</button>
-          <button type="button" class="nav-link" data-nav-view="about">About Us</button>
-          <button type="button" class="nav-link" data-nav-view="admin">Admin</button>
+          <a href="/services.html" class="nav-link">Services</a>
+          <a href="/food-menu.html" class="nav-link">Food Menu</a>
+          <a href="/gallery.html" class="nav-link">Gallery</a>
+          <a href="/about-us.html" class="nav-link">About Us</a>
+          <a href="/admin.html" class="nav-link">Admin</a>
         </nav>
 
         <!-- Right CTA & Mobile Menu Button -->
         <div class="header-actions">
-          <button type="button" class="btn btn-primary header-cta" data-action="go-contact">
-            Contact Us
-          </button>
+          <a href="#contact" class="btn btn-primary header-cta">Contact Us</a>
           <button
             type="button"
             id="mobile-menu-toggle"
@@ -118,1090 +112,504 @@
       <!-- Mobile Navigation Drawer -->
       <div id="mobile-drawer" class="mobile-drawer hidden">
         <nav class="mobile-nav" aria-label="Mobile navigation">
-          <button type="button" class="mobile-nav-link" data-nav-view="home">Home</button>
-          <button type="button" class="mobile-nav-link" data-nav-view="services">Services</button>
-          <button type="button" class="mobile-nav-link" data-nav-view="menu">Food Menu</button>
-          <button type="button" class="mobile-nav-link" data-nav-view="gallery">Gallery</button>
-          <button type="button" class="mobile-nav-link" data-nav-view="about">About Us</button>
-          <button type="button" class="mobile-nav-link" data-nav-view="admin">Admin</button>
-          <button type="button" class="btn btn-primary" style="margin-top: 8px; width: 100%" data-action="go-contact">
+          <a href="/index.html" class="mobile-nav-link active">Home</a>
+          <a href="/services.html" class="mobile-nav-link">Services</a>
+          <a href="/food-menu.html" class="mobile-nav-link">Food Menu</a>
+          <a href="/gallery.html" class="mobile-nav-link">Gallery</a>
+          <a href="/about-us.html" class="mobile-nav-link">About Us</a>
+          <a href="/admin.html" class="mobile-nav-link">Admin</a>
+          <a href="#contact" class="btn btn-primary" style="margin-top: 8px; width: 100%">
             Contact Us
-          </button>
+          </a>
         </nav>
       </div>
     </header>
 
     <!-- ===================================================================
-         MAIN CONTENT AREA
-         Each page view is cleanly separated below:
-         1. #view-home      — Home Page (6 directly editable sections)
-         2. #view-services  — Full Services Page
-         3. #view-menu      — Full Food Menu Page
-         4. #view-gallery   — Full Gallery & Event Proof Page
-         5. #view-about     — Full About Us Page
-         6. #view-admin     — Administration Dashboard
+         HOME PAGE CONTENT (6 Directly Editable Sections)
+         Dedicated pages live in:
+           - services.html   (Full Services)
+           - food-menu.html  (Full Food Menu)
+           - gallery.html    (Full Event Gallery)
+           - about-us.html   (Full About Us)
+           - admin.html      (Administration Dashboard)
          =================================================================== -->
-    <main id="app-main" class="page-main">
-      <!-- =================================================================
-           PAGE 1: HOME PAGE (#view-home)
-           Edit any Home Page heading, text, or section directly right here!
-           ================================================================= -->
-      <div id="view-home" class="page-view">
-        <!-- ---------------------------------------------------------------
-             HOME SECTION 1: HERO BANNER & AUTO-ROTATING SLIDESHOW
-             --------------------------------------------------------------- -->
-        <section id="home" class="bg-white">
-          <div class="hero-banner">
-            <!-- Rotating Hero Slides (controlled by js/hero.js) -->
-            <div
-              class="hero-slide active"
-              aria-hidden="false"
-              data-caption="Grand Multi-Cuisine Buffets & Corporate Galas"
-            >
-              <img
-                src="/src/assets/images/hero_catering_buffet_1796456511190.jpg"
-                alt="Grand Indian and multi-cuisine catering buffet spread with gleaming chafing dishes"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-
-            <div
-              class="hero-slide"
-              aria-hidden="true"
-              data-caption="Wedding Feasts & Open-Air Garden Receptions"
-            >
-              <img
-                src="/src/assets/images/service_wedding_feast_1796456514722.jpg"
-                alt="Traditional Indian wedding and outdoor garden reception banquet setup"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-
-            <div
-              class="hero-slide"
-              aria-hidden="true"
-              data-caption="Daily Corporate & IT Park Cafeteria Dining"
-            >
-              <img
-                src="/src/assets/images/service_corporate_dining_1796456512865.jpg"
-                alt="Modern corporate IT park cafeteria dining service in Bengaluru"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-
-            <div
-              class="hero-slide"
-              aria-hidden="true"
-              data-caption="Live Tandoor, Dosa & Chaat Chef Counters"
-            >
-              <img
-                src="/src/assets/images/service_outdoor_live_1796458868659.jpg"
-                alt="Twilight outdoor live tandoor and dosa cooking counters with chefs"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-
-            <div
-              class="hero-slide"
-              aria-hidden="true"
-              data-caption="Authentic South Indian Banana-Leaf Hospitality"
-            >
-              <img
-                src="/src/assets/images/gallery_south_indian_meals_1796456516016.jpg"
-                alt="Authentic South Indian festive banana-leaf meal with dosa, idli, vada, and payasam"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-
-            <div
-              class="hero-slide"
-              aria-hidden="true"
-              data-caption="Royal Dum Biryani, Tandoor & Indo-Chinese Spreads"
-            >
-              <img
-                src="/src/assets/images/gallery_north_indian_biryani_1796456515690.jpg"
-                alt="Royal saffron Hyderabadi dum biryani, tandoori platters, and North Indian curries"
-                referrerpolicy="no-referrer"
-              />
-            </div>
-
-            <!-- Dark Gradient Overlay for Text Readability -->
-            <div class="hero-scrim" aria-hidden="true"></div>
-
-            <!-- Hero Headline, Intro & Buttons -->
-            <div class="hero-content">
-              <div class="container">
-                <div class="hero-copy">
-                  <p class="hero-kicker">Flavor Land Food Solutions · Taste the Joy</p>
-                  <h1 class="hero-title">
-                    Hygienic Catering Crafted for Corporates, Campuses &amp; Celebrations
-                  </h1>
-                  <p class="hero-desc">
-                    From daily corporate cafeterias and industrial canteens to grand weddings,
-                    college campuses, and outdoor feasts—we deliver authentic South Indian, North
-                    Indian, and Chinese cuisine from our Electronic City Phase 2 central kitchen.
-                  </p>
-
-                  <div class="hero-actions">
-                    <button type="button" class="btn btn-primary btn-lg" data-action="go-contact">
-                      <span>Request Catering Quote</span>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                      </svg>
-                    </button>
-
-                    <a
-                      href="https://wa.me/919356077913?text=Hello%20Flavor%20Land%20Food%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services."
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-ghost-dark btn-lg"
-                    >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                      </svg>
-                      <span>WhatsApp Enquiry</span>
-                    </a>
-
-                    <button type="button" class="hero-text-link" data-action="open-menu">
-                      Browse Full Menu
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Slideshow Controls Bar -->
-                <div class="hero-controls-bar">
-                  <div class="hero-slide-caption">
-                    <span id="hero-slide-num" class="mono hero-slide-num">01/06</span>
-                    <span id="hero-slide-caption">Grand Multi-Cuisine Buffets &amp; Corporate Galas</span>
-                  </div>
-
-                  <div class="hero-controls">
-                    <div class="hero-dots" role="tablist" aria-label="Hero showcase slides">
-                      <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" class="hero-dot active" data-hero-dot="0"></button>
-                      <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" class="hero-dot" data-hero-dot="1"></button>
-                      <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" class="hero-dot" data-hero-dot="2"></button>
-                      <button type="button" role="tab" aria-selected="false" aria-label="Slide 4" class="hero-dot" data-hero-dot="3"></button>
-                      <button type="button" role="tab" aria-selected="false" aria-label="Slide 5" class="hero-dot" data-hero-dot="4"></button>
-                      <button type="button" role="tab" aria-selected="false" aria-label="Slide 6" class="hero-dot" data-hero-dot="5"></button>
-                    </div>
-
-                    <button type="button" class="hero-arrow" data-hero-nav="prev" aria-label="Previous banner photo">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m15 18-6-6 6-6" />
-                      </svg>
-                    </button>
-                    <button type="button" class="hero-arrow" data-hero-nav="next" aria-label="Next banner photo">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m9 18 6-6-6-6" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+    <main class="page-main">
+      <!-- -----------------------------------------------------------------
+           HOME SECTION 1: HERO BANNER & AUTO-ROTATING SLIDESHOW
+           ----------------------------------------------------------------- -->
+      <section id="home" class="bg-white">
+        <div class="hero-banner">
+          <!-- Rotating Hero Slides (controlled by js/hero.js) -->
+          <div
+            class="hero-slide active"
+            aria-hidden="false"
+            data-caption="Grand Multi-Cuisine Buffets & Corporate Galas"
+          >
+            <img
+              src="/src/assets/images/hero_catering_buffet_1796456511190.jpg"
+              alt="Grand Indian and multi-cuisine catering buffet spread with gleaming chafing dishes"
+              referrerpolicy="no-referrer"
+            />
           </div>
 
-          <!-- Operational Highlights Proof Strip -->
-          <div class="proof-strip">
+          <div
+            class="hero-slide"
+            aria-hidden="true"
+            data-caption="Wedding Feasts & Open-Air Garden Receptions"
+          >
+            <img
+              src="/src/assets/images/service_wedding_feast_1796456514722.jpg"
+              alt="Traditional Indian wedding and outdoor garden reception banquet setup"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div
+            class="hero-slide"
+            aria-hidden="true"
+            data-caption="Daily Corporate & IT Park Cafeteria Dining"
+          >
+            <img
+              src="/src/assets/images/service_corporate_dining_1796456512865.jpg"
+              alt="Modern corporate IT park cafeteria dining service in Bengaluru"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div
+            class="hero-slide"
+            aria-hidden="true"
+            data-caption="Live Tandoor, Dosa & Chaat Chef Counters"
+          >
+            <img
+              src="/src/assets/images/service_outdoor_live_1796458868659.jpg"
+              alt="Twilight outdoor live tandoor and dosa cooking counters with chefs"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div
+            class="hero-slide"
+            aria-hidden="true"
+            data-caption="Authentic South Indian Banana-Leaf Hospitality"
+          >
+            <img
+              src="/src/assets/images/gallery_south_indian_meals_1796456516016.jpg"
+              alt="Authentic South Indian festive banana-leaf meal with dosa, idli, vada, and payasam"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div
+            class="hero-slide"
+            aria-hidden="true"
+            data-caption="Royal Dum Biryani, Tandoor & Indo-Chinese Spreads"
+          >
+            <img
+              src="/src/assets/images/gallery_north_indian_biryani_1796456515690.jpg"
+              alt="Royal saffron Hyderabadi dum biryani, tandoori platters, and North Indian curries"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <!-- Dark Gradient Overlay for Text Readability -->
+          <div class="hero-scrim" aria-hidden="true"></div>
+
+          <!-- Hero Headline, Intro & Buttons -->
+          <div class="hero-content">
             <div class="container">
-              <div class="proof-grid">
-                <div>
-                  <div class="proof-value tabular-nums">50 – 5,000+</div>
-                  <div class="proof-label">Daily &amp; Event Guest Capacity</div>
-                </div>
-                <div>
-                  <div class="proof-value">4 Cuisines</div>
-                  <div class="proof-label">South Indian, North Indian, Chinese, Indian &amp; Continental</div>
-                </div>
-                <div>
-                  <div class="proof-value">Veg &amp; Non-Veg</div>
-                  <div class="proof-label">Dedicated Hygienic Preparation Zones</div>
-                </div>
-                <div>
-                  <div class="proof-value">5-S Standards</div>
-                  <div class="proof-label">Electronic City Phase 2, Bengaluru</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ---------------------------------------------------------------
-             HOME SECTION 2: SERVICES PREVIEW (IMAGE + CODE + TITLE)
-             Full details open when clicking any card or "Explore More".
-             --------------------------------------------------------------- -->
-        <section id="services" class="section bg-white border-bottom">
-          <div class="container">
-            <div class="section-head-sm">
-              <div class="section-head-text">
-                <p class="kicker">Our Services &amp; Industries We Serve</p>
-                <h2 class="section-title">Catering Built for Every Industry &amp; Celebration</h2>
-              </div>
-              <button type="button" class="btn btn-primary" data-action="open-services">
-                <span>Explore More</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
-            <div id="home-services-grid" class="services-grid">
-              <!-- Service 01 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/service_corporate_dining_1796456512865.jpg" alt="Corporate & IT Sector Catering" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">01</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Daily Cafeterias &amp; Executive Dining</span>
-                  </div>
-                  <h3 class="service-title">Corporate &amp; IT Sector Catering</h3>
-                </div>
-              </button>
-
-              <!-- Service 02 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/service_industrial_canteen_1796458867211.jpg" alt="Industrial & Manufacturing Catering" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">02</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Round-the-Clock Factory Canteens</span>
-                  </div>
-                  <h3 class="service-title">Industrial &amp; Manufacturing Catering</h3>
-                </div>
-              </button>
-
-              <!-- Service 03 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/service_wedding_feast_1796456514722.jpg" alt="Wedding & Reception Catering" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">03</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Traditional Feasts &amp; Grand Receptions</span>
-                  </div>
-                  <h3 class="service-title">Wedding &amp; Reception Catering</h3>
-                </div>
-              </button>
-
-              <!-- Service 04 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/hero_catering_buffet_1796456511190.jpg" alt="Events & Social Gatherings" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">04</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Housewarmings, Anniversaries &amp; Galas</span>
-                  </div>
-                  <h3 class="service-title">Events &amp; Social Gatherings</h3>
-                </div>
-              </button>
-
-              <!-- Service 05 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/service_birthday_party_1796458868013.jpg" alt="Birthday Parties & Celebrations" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">05</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Family Buffets &amp; Live Snack Bars</span>
-                  </div>
-                  <h3 class="service-title">Birthday Parties &amp; Celebrations</h3>
-                </div>
-              </button>
-
-              <!-- Service 06 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/service_college_campus_1796458868757.jpg" alt="School, College & University Catering" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">06</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Campus Dining &amp; Hostel Mess Operations</span>
-                  </div>
-                  <h3 class="service-title">School, College &amp; University Catering</h3>
-                </div>
-              </button>
-
-              <!-- Service 07 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/service_outdoor_live_1796458868659.jpg" alt="Outdoor & Live Counter Catering" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">07</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Open-Air Venues &amp; Live Chef Stations</span>
-                  </div>
-                  <h3 class="service-title">Outdoor &amp; Live Counter Catering</h3>
-                </div>
-              </button>
-
-              <!-- Service 08 -->
-              <button type="button" class="service-card" data-action="open-services">
-                <div class="card-media">
-                  <img src="/src/assets/images/gallery_hygiene_kitchen_1796456515261.jpg" alt="Cafeteria & Pantry Management" referrerpolicy="no-referrer" />
-                </div>
-                <div class="service-preview-body">
-                  <div class="meta-line">
-                    <span class="mono meta-code">08</span>
-                    <span aria-hidden="true">·</span>
-                    <span class="truncate">Turnkey Kitchen Setup &amp; Operations</span>
-                  </div>
-                  <h3 class="service-title">Cafeteria &amp; Pantry Management</h3>
-                </div>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ---------------------------------------------------------------
-             HOME SECTION 3: FOOD MENU PREVIEW (CATEGORY SHORTCUTS ONLY)
-             Clicking any meal button opens the Full Food Menu page.
-             --------------------------------------------------------------- -->
-        <section id="menu" class="section-compact bg-surface border-bottom">
-          <div class="container">
-            <div class="section-head">
-              <div class="section-head-text">
-                <p class="kicker">Food Menu</p>
-                <h2 class="section-title">Multi-Cuisine Menus Across Every Meal &amp; Celebration</h2>
-              </div>
-              <p class="section-subtitle">
-                Explore our Vegetarian and Non-Vegetarian repertoire spanning South Indian, North
-                Indian, classic Indian, and Indo-Chinese dishes. Select dishes in our full menu to
-                include in your catering quote.
-              </p>
-            </div>
-
-            <div class="menu-preview-bar">
-              <div class="segmented-group on-surface" aria-label="Browse menu by meal category">
-                <button type="button" class="seg-btn" data-open-menu-cat="All">All Meals</button>
-                <button type="button" class="seg-btn" data-open-menu-cat="Breakfast">Breakfast</button>
-                <button type="button" class="seg-btn" data-open-menu-cat="Lunch">Lunch</button>
-                <button type="button" class="seg-btn" data-open-menu-cat="Dinner">Dinner</button>
-                <button type="button" class="seg-btn" data-open-menu-cat="Snacks">Snacks</button>
-                <button type="button" class="seg-btn" data-open-menu-cat="Beverages">Beverages</button>
-                <button type="button" class="seg-btn" data-open-menu-cat="Desserts">Desserts</button>
-              </div>
-
-              <button type="button" class="btn btn-primary" data-action="open-menu">
-                <span>Explore More</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ---------------------------------------------------------------
-             HOME SECTION 4: GALLERY PREVIEW (CLEAN PHOTOS ONLY)
-             Full captions & Lightbox open via "Explore More" or Header Gallery.
-             --------------------------------------------------------------- -->
-        <section id="gallery" class="section bg-white">
-          <div class="container">
-            <div class="section-head-sm">
-              <div class="section-head-text">
-                <p class="kicker">Gallery &amp; Event Proof</p>
-                <h2 class="section-title">Moments From Our Events, Buffets &amp; Kitchens</h2>
-              </div>
-              <button type="button" class="btn btn-primary" data-action="open-gallery">
-                <span>Explore More</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="gallery-photo-grid">
-              <button type="button" class="gallery-photo-btn" data-action="open-gallery" aria-label="View IT Park Annual Lunch in full gallery">
-                <img src="/src/assets/images/gallery_event_proof_corporate_1796458870525.jpg" alt="IT Park Annual Lunch & Corporate Buffet" referrerpolicy="no-referrer" />
-              </button>
-
-              <button type="button" class="gallery-photo-btn" data-action="open-gallery" aria-label="View Traditional South Indian Wedding Feast in full gallery">
-                <img src="/src/assets/images/gallery_event_proof_banquet_1796458871286.jpg" alt="Traditional South Indian Wedding Banana-Leaf Feast" referrerpolicy="no-referrer" />
-              </button>
-
-              <button type="button" class="gallery-photo-btn" data-action="open-gallery" aria-label="View Outdoor Twilight Live Counters in full gallery">
-                <img src="/src/assets/images/service_outdoor_live_1796458868659.jpg" alt="Outdoor Twilight Live Tandoor & Dosa Counters" referrerpolicy="no-referrer" />
-              </button>
-
-              <button type="button" class="gallery-photo-btn" data-action="open-gallery" aria-label="View Manufacturing Plant Canteen in full gallery">
-                <img src="/src/assets/images/service_industrial_canteen_1796458867211.jpg" alt="Manufacturing Plant Multi-Shift Canteen Operations" referrerpolicy="no-referrer" />
-              </button>
-
-              <button type="button" class="gallery-photo-btn" data-action="open-gallery" aria-label="View College & University Campus Dining in full gallery">
-                <img src="/src/assets/images/service_college_campus_1796458868757.jpg" alt="College & University Campus Dining Rollout" referrerpolicy="no-referrer" />
-              </button>
-
-              <button type="button" class="gallery-photo-btn" data-action="open-gallery" aria-label="View Birthday Celebration & Live Chaat Spread in full gallery">
-                <img src="/src/assets/images/service_birthday_party_1796458868013.jpg" alt="Birthday Celebration & Live Chaat Spread" referrerpolicy="no-referrer" />
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <!-- ---------------------------------------------------------------
-             HOME SECTION 5: ABOUT US PREVIEW (4 OPERATIONAL STRENGTHS + PHOTO)
-             Full company profile opens when clicking "Explore More" or About Us.
-             --------------------------------------------------------------- -->
-        <section id="about" class="section bg-surface border-top">
-          <div class="container">
-            <div class="split-grid">
-              <div style="display: flex; flex-direction: column; justify-content: center">
-                <p class="kicker">About Us</p>
-                <h2 class="section-title">Operational Strengths &amp; Site Standards</h2>
-                <p style="margin-top: 12px; font-size: 15px; color: var(--text-600); line-height: 1.6">
-                  Headquartered in Electronic City Phase 2, Bengaluru,
-                  <strong style="color: var(--text-900)">Flavor Land Food Solutions</strong> delivers
-                  hygienic, flavor-rich catering backed by disciplined central kitchen workflows.
+              <div class="hero-copy">
+                <p class="hero-kicker">Flavor Land Food Solutions · Taste the Joy</p>
+                <h1 class="hero-title">
+                  Hygienic Catering Crafted for Corporates, Campuses &amp; Celebrations
+                </h1>
+                <p class="hero-desc">
+                  From daily corporate cafeterias and industrial canteens to grand weddings,
+                  college campuses, and outdoor feasts—we deliver authentic South Indian, North
+                  Indian, and Chinese cuisine from our Electronic City Phase 2 central kitchen.
                 </p>
 
-                <!-- 4 Core Operational Strengths -->
-                <div class="strengths-2col">
-                  <div>
-                    <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">01.</div>
-                    <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
-                      Three-Stage Raw Material Sorting
-                    </h3>
-                    <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
-                      Every batch of vegetables, fruits, dairy, and dry groceries passes dry sorting,
-                      primary inspection, and secondary sanitization before entering our cooking bays.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">02.</div>
-                    <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
-                      5-S Kitchen &amp; Food-Safety Discipline
-                    </h3>
-                    <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
-                      Structured stainless-steel preparation zones, dedicated Veg and Non-Veg cooking
-                      lines, temperature-checked storage, and uniformed chefs with hairnets and gloves.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">03.</div>
-                    <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
-                      Menu Engineering &amp; Nutrition Balance
-                    </h3>
-                    <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
-                      Rotating weekly corporate menus and customizable wedding banquets designed to
-                      keep flavor authentic, oil balanced, and zero artificial preservatives.
-                    </p>
-                  </div>
-
-                  <div>
-                    <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">04.</div>
-                    <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
-                      On-Time High-Volume Execution
-                    </h3>
-                    <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
-                      Insulated food transport, calibrated shift scheduling, and experienced site
-                      supervisors ensure meals arrive piping hot across Electronic City and Bengaluru.
-                    </p>
-                  </div>
-                </div>
-
-                <div style="margin-top: 26px">
-                  <button type="button" class="btn btn-primary" data-action="open-about">
-                    <span>Explore More</span>
+                <div class="hero-actions">
+                  <a href="#contact" class="btn btn-primary btn-lg">
+                    <span>Request Catering Quote</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+
+                  <button type="button" class="btn btn-ghost-dark btn-lg" data-action="open-wa-widget">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span>WhatsApp Services</span>
+                  </button>
+
+                  <a href="/food-menu.html" class="hero-text-link">Browse Full Menu</a>
+                </div>
+              </div>
+
+              <!-- Slideshow Controls Bar -->
+              <div class="hero-controls-bar">
+                <div class="hero-slide-caption">
+                  <span id="hero-slide-num" class="mono hero-slide-num">01/06</span>
+                  <span id="hero-slide-caption">Grand Multi-Cuisine Buffets &amp; Corporate Galas</span>
+                </div>
+
+                <div class="hero-controls">
+                  <div class="hero-dots" role="tablist" aria-label="Hero showcase slides">
+                    <button type="button" role="tab" aria-selected="true" aria-label="Slide 1" class="hero-dot active" data-hero-dot="0"></button>
+                    <button type="button" role="tab" aria-selected="false" aria-label="Slide 2" class="hero-dot" data-hero-dot="1"></button>
+                    <button type="button" role="tab" aria-selected="false" aria-label="Slide 3" class="hero-dot" data-hero-dot="2"></button>
+                    <button type="button" role="tab" aria-selected="false" aria-label="Slide 4" class="hero-dot" data-hero-dot="3"></button>
+                    <button type="button" role="tab" aria-selected="false" aria-label="Slide 5" class="hero-dot" data-hero-dot="4"></button>
+                    <button type="button" role="tab" aria-selected="false" aria-label="Slide 6" class="hero-dot" data-hero-dot="5"></button>
+                  </div>
+
+                  <button type="button" class="hero-arrow" data-hero-nav="prev" aria-label="Previous banner photo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6" />
+                    </svg>
+                  </button>
+                  <button type="button" class="hero-arrow" data-hero-nav="next" aria-label="Next banner photo">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
                     </svg>
                   </button>
                 </div>
               </div>
-
-              <!-- Central Kitchen Photograph -->
-              <div>
-                <div class="split-image">
-                  <img
-                    src="/src/assets/images/gallery_hygiene_kitchen_1796456515261.jpg"
-                    alt="Flavor Land Food Solutions spotless commercial kitchen"
-                    referrerpolicy="no-referrer"
-                  />
-                </div>
-              </div>
             </div>
           </div>
-        </section>
+        </div>
 
-        <!-- ---------------------------------------------------------------
-             HOME SECTION 6: CONTACT US & QUOTE ENQUIRY FORM
-             --------------------------------------------------------------- -->
-        <section id="contact" class="section bg-white border-top">
+        <!-- Operational Highlights Proof Strip -->
+        <div class="proof-strip">
           <div class="container">
-            <div class="section-head">
-              <div class="section-head-text">
-                <p class="kicker">Contact Us</p>
-                <h2 class="section-title">Let&apos;s Plan Your Next Meal Contract or Celebration</h2>
+            <div class="proof-grid">
+              <div>
+                <div class="proof-value tabular-nums">50 – 5,000+</div>
+                <div class="proof-label">Daily &amp; Event Guest Capacity</div>
               </div>
-              <p class="section-subtitle">
-                Speak directly with our leadership team or share your event details for a tailored
-                Veg &amp; Non-Veg catering quotation.
-              </p>
-            </div>
-
-            <div class="contact-grid">
-              <!-- Left Column: Brand Details, Address & Direct Leadership Desk -->
-              <div class="contact-dark-card">
-                <div style="position: relative; z-index: 1">
-                  <div class="brand-full">
-                    <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-emblem" aria-hidden="true">
-                      <path d="M11 39.5C7 41.2 5 43.3 5 45.5C5 49.8 17.1 53 32 53C46.9 53 59 49.8 59 45.5C59 43.3 57 41.2 53 39.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
-                      <path d="M21 46.2C24.5 47.1 28.2 47.6 32 47.6C35.8 47.6 39.5 47.1 43 46.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
-                      <path d="M16.5 9.5C13.2 12.6 13.8 18.8 18.2 22.8C20.5 24.9 23.4 25.8 25.7 25.4L44.2 43.4C45.3 44.5 47.1 44.5 48.2 43.4C49.3 42.3 49.3 40.5 48.2 39.4L29.6 21.5C30 19.2 29.1 16.3 27 14C23.1 9.6 19.3 6.9 16.5 9.5Z" fill="currentColor" />
-                      <path d="M44.5 7.5L38.3 13.7C36.6 15.4 36.1 17.9 36.9 20L16 39.5C14.9 40.6 14.9 42.4 16 43.5C17.1 44.6 18.9 44.6 20 43.5L40.5 23.6C42.6 24.4 45.1 23.9 46.8 22.2L53 16" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-                      <path d="M47.4 10.4L41.8 16M50.2 13.2L44.6 18.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-                    </svg>
-                    <div>
-                      <div class="brand-full-title">FLAVORLAND</div>
-                      <div class="brand-full-tag">TASTE THE JOY</div>
-                    </div>
-                  </div>
-
-                  <p style="margin-top: 16px; font-size: 14px; color: var(--text-300); line-height: 1.6">
-                    From 50-guest family celebrations to 5,000-meal daily corporate campuses—our team
-                    responds promptly with custom menus and transparent pricing.
-                  </p>
-
-                  <!-- Address & Hours -->
-                  <div class="contact-info-list">
-                    <div class="contact-info-row">
-                      <div class="contact-icon-box">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-                          <circle cx="12" cy="10" r="3" />
-                        </svg>
-                      </div>
-                      <div>
-                        <div style="font-size: 14px; font-weight: 600; color: #ffffff">
-                          Head Office &amp; Central Kitchen
-                        </div>
-                        <p style="margin-top: 3px; font-size: 13px; color: var(--text-300); line-height: 1.55">
-                          Plot No. 17, Reliable Prime City, Chikkanamangala Road<br />
-                          Electronic City Phase 2, Bengaluru – 560099
-                        </p>
-                      </div>
-                    </div>
-
-                    <div class="contact-info-row">
-                      <div class="contact-icon-box">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <circle cx="12" cy="12" r="10" />
-                          <polyline points="12 6 12 12 16 14" />
-                        </svg>
-                      </div>
-                      <div>
-                        <div style="font-size: 14px; font-weight: 600; color: #ffffff">Operating Hours</div>
-                        <p style="margin-top: 3px; font-size: 13px; color: var(--text-300)">
-                          Daily · 6:00 AM – 10:30 PM · Bengaluru &amp; Electronic City
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Direct Leadership Desk (Aishwarya, Sk Hayath Basha, Ramkumar) -->
-                  <div class="desk-section">
-                    <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--brand-accent-light)">
-                      Direct Leadership Desk
-                    </div>
-                    <div class="desk-list">
-                      <!-- Leader 1: Aishwarya -->
-                      <div class="desk-row">
-                        <div>
-                          <div style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #ffffff">Aishwarya</div>
-                          <div style="font-size: 12px; color: var(--text-400)">Director</div>
-                        </div>
-                        <div class="desk-actions">
-                          <a href="tel:+919356077913" class="desk-phone mono">
-                            <span style="color: var(--brand-accent-light); display: inline-flex">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                              </svg>
-                            </span>
-                            <span>+91-9356077913</span>
-                          </a>
-                          <a
-                            href="https://wa.me/919356077913?text=Hello%20Aishwarya%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services%20from%20Flavor%20Land%20Food%20Solutions."
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="WhatsApp Aishwarya"
-                            class="desk-wa"
-                          >
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-
-                      <!-- Leader 2: Sk Hayath Basha -->
-                      <div class="desk-row">
-                        <div>
-                          <div style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #ffffff">Sk Hayath Basha</div>
-                          <div style="font-size: 12px; color: var(--text-400)">General Manager (GM)</div>
-                        </div>
-                        <div class="desk-actions">
-                          <a href="tel:+918500557530" class="desk-phone mono">
-                            <span style="color: var(--brand-accent-light); display: inline-flex">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                              </svg>
-                            </span>
-                            <span>+91-8500557530</span>
-                          </a>
-                          <a
-                            href="https://wa.me/918500557530?text=Hello%20Sk%20Hayath%20Basha%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services%20from%20Flavor%20Land%20Food%20Solutions."
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="WhatsApp Sk Hayath Basha"
-                            class="desk-wa"
-                          >
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-
-                      <!-- Leader 3: Ramkumar -->
-                      <div class="desk-row">
-                        <div>
-                          <div style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #ffffff">Ramkumar</div>
-                          <div style="font-size: 12px; color: var(--text-400)">Operation Head</div>
-                        </div>
-                        <div class="desk-actions">
-                          <a href="tel:+916281407293" class="desk-phone mono">
-                            <span style="color: var(--brand-accent-light); display: inline-flex">
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                              </svg>
-                            </span>
-                            <span>+91-6281407293</span>
-                          </a>
-                          <a
-                            href="https://wa.me/916281407293?text=Hello%20Ramkumar%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services%20from%20Flavor%20Land%20Food%20Solutions."
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="WhatsApp Ramkumar"
-                            class="desk-wa"
-                          >
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                            </svg>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Instant WhatsApp Button -->
-                <div style="position: relative; z-index: 1; margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12)">
-                  <a
-                    id="contact-card-wa-btn"
-                    href="https://wa.me/919356077913?text=Hello%20Flavor%20Land%20Food%20Solutions%2C%20I%20would%20like%20a%20catering%20quote."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn-primary btn-lg"
-                    style="width: 100%"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                    </svg>
-                    <span>Instant WhatsApp Enquiry</span>
-                  </a>
-                </div>
+              <div>
+                <div class="proof-value">4 Cuisines</div>
+                <div class="proof-label">South Indian, North Indian, Chinese, Indian &amp; Continental</div>
               </div>
-
-              <!-- Right Column: Catering Quote Form + Thank You Message Card -->
-              <div class="contact-form-shell">
-                <!-- Enquiry Form Panel -->
-                <div id="contact-form-card" class="contact-form-card">
-                  <div style="padding-bottom: 14px; border-bottom: 1px solid #f0f0f0">
-                    <h3 style="font-size: 20px; font-weight: 700; color: var(--text-900)">
-                      Request Your Custom Catering Quote
-                    </h3>
-                    <p style="margin-top: 4px; font-size: 13px; color: var(--text-600)">
-                      Fill in your details below for a prompt callback and tailored menu proposal.
-                    </p>
-                  </div>
-
-                  <!-- Validation Error Message (shown by js/contact.js when needed) -->
-                  <div id="contact-error" class="alert-error hidden" role="alert"></div>
-
-                  <form id="contact-enquiry-form" class="form-stack" style="margin-top: 20px" novalidate>
-                    <div class="form-grid-2">
-                      <div>
-                        <label for="enq-name" class="field-label">Your Name *</label>
-                        <input id="enq-name" name="name" type="text" required class="field-input" placeholder="Enter your full name" />
-                      </div>
-                      <div>
-                        <label for="enq-phone" class="field-label">Mobile Number *</label>
-                        <input id="enq-phone" name="phone" type="tel" required class="field-input" placeholder="+91 98XXX XXXXX" />
-                      </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                      <div>
-                        <label for="enq-email" class="field-label">Email Address</label>
-                        <input id="enq-email" name="email" type="email" class="field-input" placeholder="name@company.com" />
-                      </div>
-                      <div>
-                        <label for="enq-service" class="field-label">Catering Service *</label>
-                        <select id="enq-service" name="serviceType" class="field-input">
-                          <option value="Corporate &amp; IT Sector Catering">Corporate &amp; IT Sector Catering</option>
-                          <option value="Industrial &amp; Manufacturing Catering">Industrial &amp; Manufacturing Catering</option>
-                          <option value="Wedding &amp; Reception Catering">Wedding &amp; Reception Catering</option>
-                          <option value="Events &amp; Social Gatherings">Events &amp; Social Gatherings</option>
-                          <option value="Birthday Parties &amp; Celebrations">Birthday Parties &amp; Celebrations</option>
-                          <option value="School, College &amp; University Catering">School, College &amp; University Catering</option>
-                          <option value="Outdoor &amp; Live Counter Catering">Outdoor &amp; Live Counter Catering</option>
-                          <option value="Cafeteria &amp; Pantry Management">Cafeteria &amp; Pantry Management</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div class="form-grid-2">
-                      <div>
-                        <label for="enq-date" class="field-label">Event / Contract Start Date</label>
-                        <input id="enq-date" name="eventDate" type="date" class="field-input" />
-                      </div>
-                      <div>
-                        <label for="enq-guests" class="field-label">Estimated Guest / Head Count</label>
-                        <input id="enq-guests" name="guestCount" type="text" class="field-input" placeholder="e.g., 300 guests or 500 daily meals" />
-                      </div>
-                    </div>
-
-                    <!-- Shortlisted Menu Dishes Box (shown automatically when dishes are added from Food Menu) -->
-                    <div id="contact-shortlist-box" class="shortlist-box hidden">
-                      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--text-900)">
-                        <span id="contact-shortlist-count">Shortlisted Dishes (0)</span>
-                        <button type="button" data-action="clear-shortlist" style="background: none; border: none; color: var(--text-500); font-size: 12px">
-                          Clear all
-                        </button>
-                      </div>
-                      <div id="contact-shortlist-chips" class="shortlist-chips"></div>
-                    </div>
-
-                    <div>
-                      <label for="enq-message" class="field-label">Menu Preferences &amp; Event Notes</label>
-                      <textarea
-                        id="enq-message"
-                        name="message"
-                        rows="4"
-                        class="field-input"
-                        placeholder="Share Veg / Non-Veg preferences, meal timings (Breakfast, Lunch, Dinner, Snacks), venue area, or live counters..."
-                      ></textarea>
-                    </div>
-
-                    <div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 4px">
-                      <button type="submit" class="btn btn-primary btn-lg">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
-                          <path d="m21.854 2.147-10.94 10.939" />
-                        </svg>
-                        <span>Submit Enquiry</span>
-                      </button>
-
-                      <a
-                        id="contact-form-wa-btn"
-                        href="https://wa.me/919356077913?text=Hello%20Flavor%20Land%20Food%20Solutions%2C%20I%20would%20like%20a%20catering%20quote."
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-soft btn-lg"
-                      >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                        </svg>
-                        <span>Send via WhatsApp</span>
-                      </a>
-                    </div>
-                  </form>
-                </div>
-
-                <!-- Thank You & Quote Confirmation Card (shown after submitting form) -->
-                <div id="contact-thankyou-card" class="thankyou-card hidden" role="status">
-                  <div class="thankyou-badge">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" />
-                    </svg>
-                  </div>
-                  <p id="ty-ref" class="mono" style="margin-top: 16px; font-size: 12px; font-weight: 500; color: var(--brand-700)">
-                    Enquiry Reference · ENQ-1042
-                  </p>
-                  <h3 id="ty-heading" style="margin-top: 6px; font-size: 28px; font-weight: 700; color: var(--text-900)">
-                    Thank You!
-                  </h3>
-                  <p style="margin: 10px auto 0; max-width: 480px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                    We have received your catering enquiry for
-                    <strong id="ty-service" style="color: var(--text-900)"></strong>.
-                    Our team will reach out shortly on
-                    <span id="ty-phone" class="mono" style="color: var(--text-900)"></span>.
-                  </p>
-
-                  <!-- Hospitality Quote Box -->
-                  <div class="quote-box">
-                    <div style="color: var(--brand-600); display: flex; justify-content: center">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                        <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
-                      </svg>
-                    </div>
-                    <blockquote id="ty-quote" class="quote-text"></blockquote>
-                    <div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--brand-700)">
-                      Flavor Land Food Solutions · Taste the Joy
-                    </div>
-                  </div>
-
-                  <div id="ty-meta" class="tabular-nums" style="margin-top: 18px; font-size: 12px; color: var(--text-500); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"></div>
-
-                  <div style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
-                    <a id="ty-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
-                      </svg>
-                      <span>Share Details on WhatsApp</span>
-                    </a>
-                    <button type="button" class="btn btn-outline" data-action="reset-contact-form">
-                      Submit Another Enquiry
-                    </button>
-                  </div>
-                </div>
+              <div>
+                <div class="proof-value">Veg &amp; Non-Veg</div>
+                <div class="proof-label">Dedicated Hygienic Preparation Zones</div>
+              </div>
+              <div>
+                <div class="proof-value">5-S Standards</div>
+                <div class="proof-label">Electronic City Phase 2, Bengaluru</div>
               </div>
             </div>
           </div>
-        </section>
-      </div>
-
-      <!-- =================================================================
-           PAGE 2: FULL SERVICES PAGE (#view-services)
-           Data is loaded from js/data.js (and updated by js/services.js)
-           ================================================================= -->
-      <section id="view-services" class="page-view hidden subpage-wrap bg-surface">
-        <div class="container">
-          <button type="button" class="btn-link-back" data-action="go-home">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
-            </svg>
-            <span>Back to Home</span>
-          </button>
-
-          <div class="section-head">
-            <div class="section-head-text">
-              <p class="kicker">Our Services &amp; Industries We Serve</p>
-              <h1 class="section-title">Comprehensive Catering Across Workplaces, Campuses &amp; Events</h1>
-            </div>
-            <p class="section-subtitle">
-              Full-service hospitality covering IT parks, manufacturing units, weddings, social
-              gatherings, birthdays, schools and colleges, outdoor venues, and turnkey cafeteria
-              operations.
-            </p>
-          </div>
-
-          <!-- Full Service Cards rendered by js/services.js -->
-          <div id="services-full-grid" class="services-grid"></div>
         </div>
       </section>
 
-      <!-- =================================================================
-           PAGE 3: FULL FOOD MENU PAGE (#view-menu)
-           52 Veg & Non-Veg dishes loaded from js/data.js (js/menu.js)
-           ================================================================= -->
-      <section id="view-menu" class="page-view hidden subpage-wrap bg-white">
+      <!-- -----------------------------------------------------------------
+           HOME SECTION 2: SERVICES PREVIEW (IMAGE + CODE + TITLE)
+           Full details open in services.html.
+           ----------------------------------------------------------------- -->
+      <section id="services" class="section bg-white border-bottom">
         <div class="container">
-          <button type="button" class="btn-link-back" data-action="go-home">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
-            </svg>
-            <span>Back to Home</span>
-          </button>
+          <div class="section-head-sm">
+            <div class="section-head-text">
+              <p class="kicker">Our Services &amp; Industries We Serve</p>
+              <h2 class="section-title">Catering Built for Every Industry &amp; Celebration</h2>
+            </div>
+            <a href="/services.html" class="btn btn-primary">
+              <span>Explore More</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
 
+          <div id="home-services-grid" class="services-grid">
+            <!-- Service 01 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/service_corporate_dining_1796456512865.jpg" alt="Corporate & IT Sector Catering" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">01</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Daily Cafeterias &amp; Executive Dining</span>
+                </div>
+                <h3 class="service-title">Corporate &amp; IT Sector Catering</h3>
+              </div>
+            </a>
+
+            <!-- Service 02 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/service_industrial_canteen_1796458867211.jpg" alt="Industrial & Manufacturing Catering" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">02</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Round-the-Clock Factory Canteens</span>
+                </div>
+                <h3 class="service-title">Industrial &amp; Manufacturing Catering</h3>
+              </div>
+            </a>
+
+            <!-- Service 03 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/service_wedding_feast_1796456514722.jpg" alt="Wedding & Reception Catering" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">03</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Traditional Feasts &amp; Grand Receptions</span>
+                </div>
+                <h3 class="service-title">Wedding &amp; Reception Catering</h3>
+              </div>
+            </a>
+
+            <!-- Service 04 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/hero_catering_buffet_1796456511190.jpg" alt="Events & Social Gatherings" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">04</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Housewarmings, Anniversaries &amp; Galas</span>
+                </div>
+                <h3 class="service-title">Events &amp; Social Gatherings</h3>
+              </div>
+            </a>
+
+            <!-- Service 05 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/service_birthday_party_1796458868013.jpg" alt="Birthday Parties & Celebrations" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">05</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Family Buffets &amp; Live Snack Bars</span>
+                </div>
+                <h3 class="service-title">Birthday Parties &amp; Celebrations</h3>
+              </div>
+            </a>
+
+            <!-- Service 06 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/service_college_campus_1796458868757.jpg" alt="School, College & University Catering" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">06</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Campus Dining &amp; Hostel Mess Operations</span>
+                </div>
+                <h3 class="service-title">School, College &amp; University Catering</h3>
+              </div>
+            </a>
+
+            <!-- Service 07 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/service_outdoor_live_1796458868659.jpg" alt="Outdoor & Live Counter Catering" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">07</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Open-Air Venues &amp; Live Chef Stations</span>
+                </div>
+                <h3 class="service-title">Outdoor &amp; Live Counter Catering</h3>
+              </div>
+            </a>
+
+            <!-- Service 08 -->
+            <a href="/services.html" class="service-card">
+              <div class="card-media">
+                <img src="/src/assets/images/gallery_hygiene_kitchen_1796456515261.jpg" alt="Cafeteria & Pantry Management" referrerpolicy="no-referrer" />
+              </div>
+              <div class="service-preview-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">08</span>
+                  <span aria-hidden="true">·</span>
+                  <span class="truncate">Turnkey Kitchen Setup &amp; Operations</span>
+                </div>
+                <h3 class="service-title">Cafeteria &amp; Pantry Management</h3>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           HOME SECTION 3: FOOD MENU PREVIEW (CATEGORY SHORTCUTS ONLY)
+           Each meal link opens food-menu.html filtered to that meal.
+           ----------------------------------------------------------------- -->
+      <section id="menu" class="section-compact bg-surface border-bottom">
+        <div class="container">
           <div class="section-head">
             <div class="section-head-text">
               <p class="kicker">Food Menu</p>
-              <h1 class="section-title">Multi-Cuisine Menus Across Every Meal &amp; Celebration</h1>
+              <h2 class="section-title">Multi-Cuisine Menus Across Every Meal &amp; Celebration</h2>
             </div>
             <p class="section-subtitle">
               Explore our Vegetarian and Non-Vegetarian repertoire spanning South Indian, North
-              Indian, classic Indian, and Indo-Chinese dishes. Select dishes below to include in
-              your catering quote.
+              Indian, classic Indian, and Indo-Chinese dishes. Select dishes in our full menu to
+              include in your catering quote.
             </p>
           </div>
 
-          <!-- Menu Filter Controls -->
-          <div class="menu-controls">
-            <div id="menu-category-tabs" class="segmented-group" role="tablist" aria-label="Filter menu by meal category">
-              <button type="button" role="tab" aria-selected="true" class="seg-btn active" data-menu-cat="All">All Meals</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-menu-cat="Breakfast">Breakfast</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-menu-cat="Lunch">Lunch</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-menu-cat="Dinner">Dinner</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-menu-cat="Snacks">Snacks</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-menu-cat="Beverages">Beverages</button>
-              <button type="button" role="tab" aria-selected="false" class="seg-btn" data-menu-cat="Desserts">Desserts</button>
+          <div class="menu-preview-bar">
+            <div class="segmented-group on-surface" aria-label="Browse menu by meal category">
+              <a href="/food-menu.html" class="seg-btn">All Meals</a>
+              <a href="/food-menu.html?category=Breakfast" class="seg-btn">Breakfast</a>
+              <a href="/food-menu.html?category=Lunch" class="seg-btn">Lunch</a>
+              <a href="/food-menu.html?category=Dinner" class="seg-btn">Dinner</a>
+              <a href="/food-menu.html?category=Snacks" class="seg-btn">Snacks</a>
+              <a href="/food-menu.html?category=Beverages" class="seg-btn">Beverages</a>
+              <a href="/food-menu.html?category=Desserts" class="seg-btn">Desserts</a>
             </div>
 
-            <div class="menu-filter-row">
-              <div class="menu-filter-left">
-                <div class="segmented-group" aria-label="Filter by cuisine">
-                  <button type="button" class="seg-btn active-brand" data-menu-cuisine="All">All Cuisines</button>
-                  <button type="button" class="seg-btn" data-menu-cuisine="South Indian">South Indian</button>
-                  <button type="button" class="seg-btn" data-menu-cuisine="North Indian">North Indian</button>
-                  <button type="button" class="seg-btn" data-menu-cuisine="Indian">Indian</button>
-                  <button type="button" class="seg-btn" data-menu-cuisine="Chinese">Chinese</button>
-                </div>
-
-                <div class="segmented-group" aria-label="Filter by dietary preference">
-                  <button type="button" class="seg-btn active-dark" data-menu-diet="All">Veg &amp; Non-Veg</button>
-                  <button type="button" class="seg-btn" data-menu-diet="Veg">Veg</button>
-                  <button type="button" class="seg-btn" data-menu-diet="Non-Veg">Non-Veg</button>
-                </div>
-              </div>
-
-              <div class="search-box">
-                <span class="search-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
-                  </svg>
-                </span>
-                <input
-                  id="menu-search-input"
-                  type="text"
-                  placeholder="Search biryani, dosa, paneer..."
-                  aria-label="Search menu dishes"
-                  class="search-input"
-                />
-                <button
-                  type="button"
-                  id="menu-search-clear"
-                  class="search-clear hidden"
-                  data-action="clear-menu-search"
-                  aria-label="Clear search"
-                >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="menu-count-bar tabular-nums">
-              <div id="menu-count-label">Showing 52 of 52 catering dishes</div>
-              <button
-                type="button"
-                id="menu-reset-btn"
-                class="hidden"
-                data-action="reset-menu-filters"
-                style="background: none; border: none; color: var(--brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px"
-              >
-                Reset Filters
-              </button>
-            </div>
+            <a href="/food-menu.html" class="btn btn-primary">
+              <span>Explore More</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
           </div>
-
-          <!-- Shortlist Banner (shown when dishes are selected) -->
-          <div id="menu-shortlist-banner" class="shortlist-banner hidden"></div>
-
-          <!-- Dish Cards Grid rendered by js/menu.js -->
-          <div id="menu-items-container"></div>
         </div>
       </section>
 
-      <!-- =================================================================
-           PAGE 4: FULL GALLERY & EVENT PROOF PAGE (#view-gallery)
-           Photos & Lightbox managed by js/gallery.js
-           ================================================================= -->
-      <section id="view-gallery" class="page-view hidden subpage-wrap bg-surface">
+      <!-- -----------------------------------------------------------------
+           HOME SECTION 4: GALLERY PREVIEW (CLEAN PHOTOS ONLY)
+           Full event details & Lightbox open in gallery.html.
+           ----------------------------------------------------------------- -->
+      <section id="gallery" class="section bg-white">
         <div class="container">
-          <button type="button" class="btn-link-back" data-action="go-home">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
-            </svg>
-            <span>Back to Home</span>
-          </button>
-
-          <div class="section-head">
+          <div class="section-head-sm">
             <div class="section-head-text">
               <p class="kicker">Gallery &amp; Event Proof</p>
-              <h1 class="section-title">Proven Events, Live Counters &amp; Culinary Execution</h1>
+              <h2 class="section-title">Moments From Our Events, Buffets &amp; Kitchens</h2>
             </div>
-            <div class="segmented-group on-surface" aria-label="Filter gallery">
-              <button type="button" class="seg-btn active-brand" data-gallery-cat="All">All</button>
-              <button type="button" class="seg-btn" data-gallery-cat="Event Proof">Event Proof</button>
-              <button type="button" class="seg-btn" data-gallery-cat="Food & Cuisine">Food &amp; Cuisine</button>
-              <button type="button" class="seg-btn" data-gallery-cat="Kitchen & Hygiene">Kitchen &amp; Hygiene</button>
-            </div>
+            <a href="/gallery.html" class="btn btn-primary">
+              <span>Explore More</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
           </div>
 
-          <!-- Full Gallery Grid rendered by js/gallery.js -->
-          <div id="gallery-full-grid" class="gallery-full-grid"></div>
+          <div class="gallery-photo-grid">
+            <a href="/gallery.html" class="gallery-photo-btn" aria-label="View IT Park Annual Lunch in full gallery">
+              <img src="/src/assets/images/gallery_event_proof_corporate_1796458870525.jpg" alt="IT Park Annual Lunch & Corporate Buffet" referrerpolicy="no-referrer" />
+            </a>
+
+            <a href="/gallery.html" class="gallery-photo-btn" aria-label="View Traditional South Indian Wedding Feast in full gallery">
+              <img src="/src/assets/images/gallery_event_proof_banquet_1796458871286.jpg" alt="Traditional South Indian Wedding Banana-Leaf Feast" referrerpolicy="no-referrer" />
+            </a>
+
+            <a href="/gallery.html" class="gallery-photo-btn" aria-label="View Outdoor Twilight Live Counters in full gallery">
+              <img src="/src/assets/images/service_outdoor_live_1796458868659.jpg" alt="Outdoor Twilight Live Tandoor & Dosa Counters" referrerpolicy="no-referrer" />
+            </a>
+
+            <a href="/gallery.html" class="gallery-photo-btn" aria-label="View Manufacturing Plant Canteen in full gallery">
+              <img src="/src/assets/images/service_industrial_canteen_1796458867211.jpg" alt="Manufacturing Plant Multi-Shift Canteen Operations" referrerpolicy="no-referrer" />
+            </a>
+
+            <a href="/gallery.html" class="gallery-photo-btn" aria-label="View College & University Campus Dining in full gallery">
+              <img src="/src/assets/images/service_college_campus_1796458868757.jpg" alt="College & University Campus Dining Rollout" referrerpolicy="no-referrer" />
+            </a>
+
+            <a href="/gallery.html" class="gallery-photo-btn" aria-label="View Birthday Celebration & Live Chaat Spread in full gallery">
+              <img src="/src/assets/images/service_birthday_party_1796458868013.jpg" alt="Birthday Celebration & Live Chaat Spread" referrerpolicy="no-referrer" />
+            </a>
+          </div>
         </div>
       </section>
 
-      <!-- =================================================================
-           PAGE 5: FULL ABOUT US PAGE (#view-about)
-           Directly written, easy-to-edit HTML for company profile & standards
-           ================================================================= -->
-      <section id="view-about" class="page-view hidden subpage-wrap bg-white">
+      <!-- -----------------------------------------------------------------
+           HOME SECTION 5: ABOUT US PREVIEW (4 OPERATIONAL STRENGTHS + PHOTO)
+           Full company profile opens in about-us.html.
+           ----------------------------------------------------------------- -->
+      <section id="about" class="section bg-surface border-top">
         <div class="container">
-          <button type="button" class="btn-link-back" data-action="go-home">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m12 19-7-7 7-7" /><path d="M19 12H5" />
-            </svg>
-            <span>Back to Home</span>
-          </button>
-
           <div class="split-grid">
             <div style="display: flex; flex-direction: column; justify-content: center">
               <p class="kicker">About Us</p>
-              <h1 class="section-title">Quality-Driven Food Solutions Built on Hygiene and Consistency</h1>
-              <p style="margin-top: 16px; font-size: 15px; color: var(--text-600); line-height: 1.65">
+              <h2 class="section-title">Operational Strengths &amp; Site Standards</h2>
+              <p style="margin-top: 12px; font-size: 15px; color: var(--text-600); line-height: 1.6">
                 Headquartered in Electronic City Phase 2, Bengaluru,
-                <strong style="color: var(--text-900)">Flavor Land Food Solutions</strong> is a
-                dedicated catering and institutional food-service partner serving corporate offices,
-                manufacturing industries, educational campuses, weddings, and private celebrations.
-              </p>
-              <p style="margin-top: 12px; font-size: 15px; color: var(--text-600); line-height: 1.65">
-                Our mission is straightforward: serve freshly prepared, nutritious, and deeply
-                flavorful food at every scale—so organizations can focus on their teams and families
-                can enjoy their celebrations without worry.
+                <strong style="color: var(--text-900)">Flavor Land Food Solutions</strong> delivers
+                hygienic, flavor-rich catering backed by disciplined central kitchen workflows.
               </p>
 
-              <div class="strengths-2col" style="padding-top: 22px; border-top: 1px solid var(--border-200)">
+              <!-- 4 Core Operational Strengths -->
+              <div class="strengths-2col">
                 <div>
-                  <h2 style="font-size: 16px; font-weight: 600; color: var(--text-900)">Our Mission</h2>
-                  <p style="margin-top: 6px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                    Deliver wholesome, authentic Indian and multi-cuisine meals backed by transparent
-                    sourcing, strict cleanliness, and warm hospitality.
+                  <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">01.</div>
+                  <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
+                    Three-Stage Raw Material Sorting
+                  </h3>
+                  <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
+                    Every batch of vegetables, fruits, dairy, and dry groceries passes dry sorting,
+                    primary inspection, and secondary sanitization before entering our cooking bays.
                   </p>
                 </div>
+
                 <div>
-                  <h2 style="font-size: 16px; font-weight: 600; color: var(--text-900)">Our Philosophy</h2>
-                  <p style="margin-top: 6px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                    Client satisfaction and food-safety assurance come first at every touchpoint—from
-                    raw produce inspection to the final serving counter.
+                  <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">02.</div>
+                  <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
+                    5-S Kitchen &amp; Food-Safety Discipline
+                  </h3>
+                  <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
+                    Structured stainless-steel preparation zones, dedicated Veg and Non-Veg cooking
+                    lines, temperature-checked storage, and uniformed chefs with hairnets and gloves.
+                  </p>
+                </div>
+
+                <div>
+                  <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">03.</div>
+                  <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
+                    Menu Engineering &amp; Nutrition Balance
+                  </h3>
+                  <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
+                    Rotating weekly corporate menus and customizable wedding banquets designed to
+                    keep flavor authentic, oil balanced, and zero artificial preservatives.
+                  </p>
+                </div>
+
+                <div>
+                  <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">04.</div>
+                  <h3 style="margin-top: 4px; font-size: 16px; font-weight: 600; color: var(--text-900)">
+                    On-Time High-Volume Execution
+                  </h3>
+                  <p style="margin-top: 4px; font-size: 13px; color: var(--text-600); line-height: 1.55">
+                    Insulated food transport, calibrated shift scheduling, and experienced site
+                    supervisors ensure meals arrive piping hot across Electronic City and Bengaluru.
                   </p>
                 </div>
               </div>
+
+              <div style="margin-top: 26px">
+                <a href="/about-us.html" class="btn btn-primary">
+                  <span>Explore More</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
             </div>
 
+            <!-- Central Kitchen Photograph -->
             <div>
               <div class="split-image">
                 <img
@@ -1212,118 +620,376 @@
               </div>
             </div>
           </div>
-
-          <!-- Operational Strengths Full 4-Column Section -->
-          <div style="margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--border-200)">
-            <div class="section-head">
-              <h2 class="section-title" style="margin-top: 0">Operational Strengths &amp; Site Standards</h2>
-              <p class="section-subtitle">
-                Structured kitchen workflows designed for both daily institutional contracts and
-                high-profile event catering.
-              </p>
-            </div>
-
-            <div class="strengths-4col">
-              <div>
-                <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">01.</div>
-                <h3 style="margin-top: 6px; font-size: 18px; font-weight: 600; color: var(--text-900)">
-                  Three-Stage Raw Material Sorting
-                </h3>
-                <p style="margin-top: 8px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                  Every batch of vegetables, fruits, dairy, and dry groceries passes dry sorting,
-                  primary inspection, and secondary sanitization before entering our cooking bays.
-                </p>
-              </div>
-
-              <div>
-                <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">02.</div>
-                <h3 style="margin-top: 6px; font-size: 18px; font-weight: 600; color: var(--text-900)">
-                  5-S Kitchen &amp; Food-Safety Discipline
-                </h3>
-                <p style="margin-top: 8px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                  Structured stainless-steel preparation zones, dedicated Veg and Non-Veg cooking
-                  lines, temperature-checked storage, and uniformed chefs with hairnets and gloves.
-                </p>
-              </div>
-
-              <div>
-                <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">03.</div>
-                <h3 style="margin-top: 6px; font-size: 18px; font-weight: 600; color: var(--text-900)">
-                  Menu Engineering &amp; Nutrition Balance
-                </h3>
-                <p style="margin-top: 8px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                  Rotating weekly corporate menus and customizable wedding banquets designed to keep
-                  flavor authentic, oil balanced, and zero artificial preservatives.
-                </p>
-              </div>
-
-              <div>
-                <div class="mono" style="font-size: 12px; color: var(--brand-700); font-weight: 500">04.</div>
-                <h3 style="margin-top: 6px; font-size: 18px; font-weight: 600; color: var(--text-900)">
-                  On-Time High-Volume Execution
-                </h3>
-                <p style="margin-top: 8px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                  Insulated food transport, calibrated shift scheduling, and experienced site
-                  supervisors ensure meals arrive piping hot across Electronic City and Bengaluru.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Food Safety & Quality Compliance Strip -->
-          <div class="compliance-box">
-            <div>
-              <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-900)">FSSAI Standards</div>
-              <div style="margin-top: 4px; font-size: 12px; color: var(--text-600)">Food Safety &amp; Hygiene Compliance</div>
-            </div>
-            <div>
-              <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-900)">ISO 22000 Practices</div>
-              <div style="margin-top: 4px; font-size: 12px; color: var(--text-600)">Food Safety Management Protocol</div>
-            </div>
-            <div>
-              <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-900)">ISO 9001 Quality</div>
-              <div style="margin-top: 4px; font-size: 12px; color: var(--text-600)">Consistent Process Assurance</div>
-            </div>
-            <div>
-              <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--text-900)">HACCP Controls</div>
-              <div style="margin-top: 4px; font-size: 12px; color: var(--text-600)">Hazard &amp; Temperature Monitoring</div>
-            </div>
-          </div>
-
-          <!-- Kitchen Visit CTA Banner -->
-          <div class="about-cta-banner">
-            <div>
-              <h2 style="font-size: 22px; font-weight: 700; color: #ffffff">
-                Schedule a Kitchen Walkthrough or Tasting Session
-              </h2>
-              <p style="margin-top: 4px; font-size: 14px; color: var(--text-300)">
-                Visit our Electronic City Phase 2 central kitchen or speak with our leadership team
-                to customize your meal plan.
-              </p>
-            </div>
-            <button type="button" class="btn btn-primary btn-lg" data-action="go-contact">
-              <span>Contact Us</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
-              </svg>
-            </button>
-          </div>
         </div>
       </section>
 
-      <!-- =================================================================
-           PAGE 6: ADMINISTRATION DASHBOARD (#view-admin)
-           Managed interactively by js/admin.js (saved in localStorage)
-           ================================================================= -->
-      <section id="view-admin" class="page-view hidden subpage-wrap bg-surface">
-        <div class="container" id="admin-dashboard-root"></div>
+      <!-- -----------------------------------------------------------------
+           HOME SECTION 6: CONTACT US (DIRECT CALL + WHATSAPP + QUOTE FORM)
+           ----------------------------------------------------------------- -->
+      <section id="contact" class="section bg-white border-top">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-text">
+              <p class="kicker">Contact Us</p>
+              <h2 class="section-title">Let&apos;s Plan Your Next Meal Contract or Celebration</h2>
+            </div>
+            <p class="section-subtitle">
+              Call our leadership team directly, message us on WhatsApp to ask about any catering
+              service, or submit the quote form below.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <!-- Left Column: Brand Details, Address, Direct Call & Leadership Desk -->
+            <div class="contact-dark-card">
+              <div style="position: relative; z-index: 1">
+                <div class="brand-full">
+                  <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="brand-emblem" aria-hidden="true">
+                    <path d="M11 39.5C7 41.2 5 43.3 5 45.5C5 49.8 17.1 53 32 53C46.9 53 59 49.8 59 45.5C59 43.3 57 41.2 53 39.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" />
+                    <path d="M21 46.2C24.5 47.1 28.2 47.6 32 47.6C35.8 47.6 39.5 47.1 43 46.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+                    <path d="M16.5 9.5C13.2 12.6 13.8 18.8 18.2 22.8C20.5 24.9 23.4 25.8 25.7 25.4L44.2 43.4C45.3 44.5 47.1 44.5 48.2 43.4C49.3 42.3 49.3 40.5 48.2 39.4L29.6 21.5C30 19.2 29.1 16.3 27 14C23.1 9.6 19.3 6.9 16.5 9.5Z" fill="currentColor" />
+                    <path d="M44.5 7.5L38.3 13.7C36.6 15.4 36.1 17.9 36.9 20L16 39.5C14.9 40.6 14.9 42.4 16 43.5C17.1 44.6 18.9 44.6 20 43.5L40.5 23.6C42.6 24.4 45.1 23.9 46.8 22.2L53 16" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M47.4 10.4L41.8 16M50.2 13.2L44.6 18.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+                  </svg>
+                  <div>
+                    <div class="brand-full-title">FLAVORLAND</div>
+                    <div class="brand-full-tag">TASTE THE JOY</div>
+                  </div>
+                </div>
+
+                <p style="margin-top: 16px; font-size: 14px; color: var(--text-300); line-height: 1.6">
+                  Tap any phone number below to call directly, or tap WhatsApp to message us about
+                  corporate, industrial, wedding, campus, or outdoor catering services.
+                </p>
+
+                <!-- Address & Hours -->
+                <div class="contact-info-list">
+                  <div class="contact-info-row">
+                    <div class="contact-icon-box">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                        <circle cx="12" cy="10" r="3" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div style="font-size: 14px; font-weight: 600; color: #ffffff">
+                        Head Office &amp; Central Kitchen
+                      </div>
+                      <p style="margin-top: 3px; font-size: 13px; color: var(--text-300); line-height: 1.55">
+                        Plot No. 17, Reliable Prime City, Chikkanamangala Road<br />
+                        Electronic City Phase 2, Bengaluru – 560099
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="contact-info-row">
+                    <div class="contact-icon-box">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </div>
+                    <div>
+                      <div style="font-size: 14px; font-weight: 600; color: #ffffff">Operating Hours</div>
+                      <p style="margin-top: 3px; font-size: 13px; color: var(--text-300)">
+                        Daily · 6:00 AM – 10:30 PM · Bengaluru &amp; Electronic City
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Direct Leadership Desk (Tap Number to Call Directly, Tap Icon for WhatsApp Services) -->
+                <div class="desk-section">
+                  <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--brand-accent-light)">
+                    Direct Phone Call &amp; WhatsApp Desk
+                  </div>
+                  <div class="desk-list">
+                    <!-- Leader 1: Aishwarya -->
+                    <div class="desk-row">
+                      <div>
+                        <div style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #ffffff">Aishwarya</div>
+                        <div style="font-size: 12px; color: var(--text-400)">Director</div>
+                      </div>
+                      <div class="desk-actions">
+                        <a href="tel:+919356077913" class="desk-phone mono" title="Call Aishwarya directly">
+                          <span style="color: var(--brand-accent-light); display: inline-flex">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                          </span>
+                          <span>+91-9356077913</span>
+                        </a>
+                        <a
+                          href="https://wa.me/919356077913?text=Hello%20Aishwarya%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services%20from%20Flavor%20Land%20Food%20Solutions%20(Corporate%2C%20Industrial%2C%20Wedding%2C%20Events%2C%20Campus%2C%20or%20Outdoor%20Catering)."
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Message Aishwarya on WhatsApp"
+                          class="desk-wa"
+                          data-wa-leader="919356077913"
+                          data-wa-leader-name="Aishwarya"
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Leader 2: Sk Hayath Basha -->
+                    <div class="desk-row">
+                      <div>
+                        <div style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #ffffff">Sk Hayath Basha</div>
+                        <div style="font-size: 12px; color: var(--text-400)">General Manager (GM)</div>
+                      </div>
+                      <div class="desk-actions">
+                        <a href="tel:+918500557530" class="desk-phone mono" title="Call Sk Hayath Basha directly">
+                          <span style="color: var(--brand-accent-light); display: inline-flex">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                          </span>
+                          <span>+91-8500557530</span>
+                        </a>
+                        <a
+                          href="https://wa.me/918500557530?text=Hello%20Sk%20Hayath%20Basha%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services%20from%20Flavor%20Land%20Food%20Solutions%20(Corporate%2C%20Industrial%2C%20Wedding%2C%20Events%2C%20Campus%2C%20or%20Outdoor%20Catering)."
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Message Sk Hayath Basha on WhatsApp"
+                          class="desk-wa"
+                          data-wa-leader="918500557530"
+                          data-wa-leader-name="Sk Hayath Basha"
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+
+                    <!-- Leader 3: Ramkumar -->
+                    <div class="desk-row">
+                      <div>
+                        <div style="font-family: var(--font-display); font-size: 14px; font-weight: 600; color: #ffffff">Ramkumar</div>
+                        <div style="font-size: 12px; color: var(--text-400)">Operation Head</div>
+                      </div>
+                      <div class="desk-actions">
+                        <a href="tel:+916281407293" class="desk-phone mono" title="Call Ramkumar directly">
+                          <span style="color: var(--brand-accent-light); display: inline-flex">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                          </span>
+                          <span>+91-6281407293</span>
+                        </a>
+                        <a
+                          href="https://wa.me/916281407293?text=Hello%20Ramkumar%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services%20from%20Flavor%20Land%20Food%20Solutions%20(Corporate%2C%20Industrial%2C%20Wedding%2C%20Events%2C%20Campus%2C%20or%20Outdoor%20Catering)."
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Message Ramkumar on WhatsApp"
+                          class="desk-wa"
+                          data-wa-leader="916281407293"
+                          data-wa-leader-name="Ramkumar"
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Direct Call Now + WhatsApp Service Selector Buttons -->
+              <div class="contact-cta-row">
+                <a href="tel:+919356077913" class="btn btn-call-direct btn-lg">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>Direct Call Now</span>
+                </a>
+
+                <button type="button" class="btn btn-wa-green btn-lg" data-action="open-wa-widget">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span>WhatsApp Services</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Catering Quote Form + Thank You Message Card -->
+            <div class="contact-form-shell">
+              <!-- Enquiry Form Panel -->
+              <div id="contact-form-card" class="contact-form-card">
+                <div style="padding-bottom: 14px; border-bottom: 1px solid #f0f0f0">
+                  <h3 style="font-size: 20px; font-weight: 700; color: var(--text-900)">
+                    Request Your Custom Catering Quote
+                  </h3>
+                  <p style="margin-top: 4px; font-size: 13px; color: var(--text-600)">
+                    Fill in your details below to submit an enquiry or send your selected service
+                    straight to WhatsApp.
+                  </p>
+                </div>
+
+                <!-- Validation Error Message (shown by js/contact.js when needed) -->
+                <div id="contact-error" class="alert-error hidden" role="alert"></div>
+
+                <form id="contact-enquiry-form" class="form-stack" style="margin-top: 20px" novalidate>
+                  <div class="form-grid-2">
+                    <div>
+                      <label for="enq-name" class="field-label">Your Name *</label>
+                      <input id="enq-name" name="name" type="text" required class="field-input" placeholder="Enter your full name" />
+                    </div>
+                    <div>
+                      <label for="enq-phone" class="field-label">Mobile Number *</label>
+                      <input id="enq-phone" name="phone" type="tel" required class="field-input" placeholder="+91 98XXX XXXXX" />
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div>
+                      <label for="enq-email" class="field-label">Email Address</label>
+                      <input id="enq-email" name="email" type="email" class="field-input" placeholder="name@company.com" />
+                    </div>
+                    <div>
+                      <label for="enq-service" class="field-label">Catering Service *</label>
+                      <select id="enq-service" name="serviceType" class="field-input">
+                        <option value="Corporate &amp; IT Sector Catering">Corporate &amp; IT Sector Catering</option>
+                        <option value="Industrial &amp; Manufacturing Catering">Industrial &amp; Manufacturing Catering</option>
+                        <option value="Wedding &amp; Reception Catering">Wedding &amp; Reception Catering</option>
+                        <option value="Events &amp; Social Gatherings">Events &amp; Social Gatherings</option>
+                        <option value="Birthday Parties &amp; Celebrations">Birthday Parties &amp; Celebrations</option>
+                        <option value="School, College &amp; University Catering">School, College &amp; University Catering</option>
+                        <option value="Outdoor &amp; Live Counter Catering">Outdoor &amp; Live Counter Catering</option>
+                        <option value="Cafeteria &amp; Pantry Management">Cafeteria &amp; Pantry Management</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-grid-2">
+                    <div>
+                      <label for="enq-date" class="field-label">Event / Contract Start Date</label>
+                      <input id="enq-date" name="eventDate" type="date" class="field-input" />
+                    </div>
+                    <div>
+                      <label for="enq-guests" class="field-label">Estimated Guest / Head Count</label>
+                      <input id="enq-guests" name="guestCount" type="text" class="field-input" placeholder="e.g., 300 guests or 500 daily meals" />
+                    </div>
+                  </div>
+
+                  <!-- Shortlisted Menu Dishes Box (carried over automatically from food-menu.html) -->
+                  <div id="contact-shortlist-box" class="shortlist-box hidden">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--text-900)">
+                      <span id="contact-shortlist-count">Shortlisted Dishes (0)</span>
+                      <button type="button" data-action="clear-shortlist" style="background: none; border: none; color: var(--text-500); font-size: 12px">
+                        Clear all
+                      </button>
+                    </div>
+                    <div id="contact-shortlist-chips" class="shortlist-chips"></div>
+                  </div>
+
+                  <div>
+                    <label for="enq-message" class="field-label">Menu Preferences &amp; Event Notes</label>
+                    <textarea
+                      id="enq-message"
+                      name="message"
+                      rows="4"
+                      class="field-input"
+                      placeholder="Share Veg / Non-Veg preferences, meal timings (Breakfast, Lunch, Dinner, Snacks), venue area, or live counters..."
+                    ></textarea>
+                  </div>
+
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+                        <path d="m21.854 2.147-10.94 10.939" />
+                      </svg>
+                      <span>Submit Enquiry</span>
+                    </button>
+
+                    <a
+                      id="contact-form-wa-btn"
+                      href="https://wa.me/919356077913?text=Hello%20Flavor%20Land%20Food%20Solutions%2C%20I%20would%20like%20to%20enquire%20about%20Corporate%20%26%20IT%20Sector%20Catering."
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-soft btn-lg"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                      </svg>
+                      <span>Message on WhatsApp</span>
+                    </a>
+
+                    <a href="tel:+919356077913" class="btn btn-outline btn-lg">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                      <span>Call Direct</span>
+                    </a>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Thank You & Quote Confirmation Card (shown after submitting form) -->
+              <div id="contact-thankyou-card" class="thankyou-card hidden" role="status">
+                <div class="thankyou-badge">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <p id="ty-ref" class="mono" style="margin-top: 16px; font-size: 12px; font-weight: 500; color: var(--brand-700)">
+                  Enquiry Reference · ENQ-1042
+                </p>
+                <h3 id="ty-heading" style="margin-top: 6px; font-size: 28px; font-weight: 700; color: var(--text-900)">
+                  Thank You!
+                </h3>
+                <p style="margin: 10px auto 0; max-width: 480px; font-size: 14px; color: var(--text-600); line-height: 1.6">
+                  We have received your catering enquiry for
+                  <strong id="ty-service" style="color: var(--text-900)"></strong>.
+                  Our team will reach out shortly on
+                  <span id="ty-phone" class="mono" style="color: var(--text-900)"></span>.
+                </p>
+
+                <!-- Hospitality Quote Box -->
+                <div class="quote-box">
+                  <div style="color: var(--brand-600); display: flex; justify-content: center">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+                      <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z" />
+                    </svg>
+                  </div>
+                  <blockquote id="ty-quote" class="quote-text"></blockquote>
+                  <div style="margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--brand-700)">
+                    Flavor Land Food Solutions · Taste the Joy
+                  </div>
+                </div>
+
+                <div id="ty-meta" class="tabular-nums" style="margin-top: 18px; font-size: 12px; color: var(--text-500); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px"></div>
+
+                <div style="margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+                  <a id="ty-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span>Share Details on WhatsApp</span>
+                  </a>
+                  <button type="button" class="btn btn-outline" data-action="reset-contact-form">
+                    Submit Another Enquiry
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
     <!-- ===================================================================
-         GALLERY LIGHTBOX POPUP MOUNT (controlled by js/gallery.js)
+         FLOATING WHATSAPP CHAT LAUNCHER (bottom-right on every page)
          =================================================================== -->
-    <div id="lightbox-root"></div>
+    <div id="whatsapp-widget-root"></div>
 
     <!-- ===================================================================
          SITE FOOTER
@@ -1360,13 +1026,13 @@
           <div>
             <h3 class="footer-heading">Explore</h3>
             <ul class="footer-list">
-              <li><button type="button" class="footer-link" data-nav-view="home">Home</button></li>
-              <li><button type="button" class="footer-link" data-nav-view="services">Our Services</button></li>
-              <li><button type="button" class="footer-link" data-nav-view="menu">Food Menu</button></li>
-              <li><button type="button" class="footer-link" data-nav-view="gallery">Event Gallery</button></li>
-              <li><button type="button" class="footer-link" data-nav-view="about">About Us</button></li>
-              <li><button type="button" class="footer-link" data-action="go-contact">Contact Us</button></li>
-              <li><button type="button" class="footer-link" data-nav-view="admin">Admin Panel</button></li>
+              <li><a href="/index.html" class="footer-link">Home</a></li>
+              <li><a href="/services.html" class="footer-link">Our Services</a></li>
+              <li><a href="/food-menu.html" class="footer-link">Food Menu</a></li>
+              <li><a href="/gallery.html" class="footer-link">Event Gallery</a></li>
+              <li><a href="/about-us.html" class="footer-link">About Us</a></li>
+              <li><a href="#contact" class="footer-link">Contact Us</a></li>
+              <li><a href="/admin.html" class="footer-link">Admin Panel</a></li>
             </ul>
           </div>
 
@@ -1374,13 +1040,13 @@
           <div>
             <h3 class="footer-heading">Catering Services</h3>
             <ul id="footer-services-list" class="footer-list">
-              <li><button type="button" class="footer-link" data-action="open-services">Corporate &amp; IT Sector Catering</button></li>
-              <li><button type="button" class="footer-link" data-action="open-services">Industrial &amp; Manufacturing Catering</button></li>
-              <li><button type="button" class="footer-link" data-action="open-services">Wedding &amp; Reception Catering</button></li>
-              <li><button type="button" class="footer-link" data-action="open-services">Events &amp; Social Gatherings</button></li>
-              <li><button type="button" class="footer-link" data-action="open-services">Birthday Parties &amp; Celebrations</button></li>
-              <li><button type="button" class="footer-link" data-action="open-services">School, College &amp; University Catering</button></li>
-              <li><button type="button" class="footer-link" data-action="open-services">Outdoor &amp; Live Counter Catering</button></li>
+              <li><a href="/services.html" class="footer-link">Corporate &amp; IT Sector Catering</a></li>
+              <li><a href="/services.html" class="footer-link">Industrial &amp; Manufacturing Catering</a></li>
+              <li><a href="/services.html" class="footer-link">Wedding &amp; Reception Catering</a></li>
+              <li><a href="/services.html" class="footer-link">Events &amp; Social Gatherings</a></li>
+              <li><a href="/services.html" class="footer-link">Birthday Parties &amp; Celebrations</a></li>
+              <li><a href="/services.html" class="footer-link">School, College &amp; University Catering</a></li>
+              <li><a href="/services.html" class="footer-link">Outdoor &amp; Live Counter Catering</a></li>
             </ul>
           </div>
 

@@ -1,16 +1,63 @@
 // ==========================================================================
-// contact.js — Contact Us Quote Form, Shortlist Sync & Thank You Card
-// Works directly with the HTML form & Thank You card inside index.html.
+// contact.js — Contact Us Form, Direct Call/WhatsApp Sync & Thank You Card
+// Reads ?service= query param from services.html and shortlist from localStorage.
+// Dynamically updates WhatsApp links to message the exact selected service.
 // ==========================================================================
 
 import { HOSPITALITY_QUOTES } from './data.js';
 import {
   ICONS,
+  buildServiceWhatsappLink,
   buildWhatsappLink,
   escapeHtml,
   persistAll,
+  persistShortlist,
   state,
 } from './store.js';
+
+function getCurrentFormValues() {
+  const form = document.getElementById('contact-enquiry-form');
+  if (!(form instanceof HTMLFormElement)) {
+    return {
+      serviceType: state.prefilledService,
+      selectedDishes: state.shortlist,
+    };
+  }
+  const fd = new FormData(form);
+  return {
+    name: String(fd.get('name') || '').trim(),
+    phone: String(fd.get('phone') || '').trim(),
+    serviceType: String(fd.get('serviceType') || state.prefilledService),
+    eventDate: String(fd.get('eventDate') || '').trim(),
+    guestCount: String(fd.get('guestCount') || '').trim(),
+    message: String(fd.get('message') || '').trim(),
+    selectedDishes: state.shortlist,
+  };
+}
+
+export function syncContactWhatsappLinks() {
+  const values = getCurrentFormValues();
+  state.prefilledService = values.serviceType || state.prefilledService;
+
+  const formWa = document.getElementById('contact-form-wa-btn');
+  if (formWa instanceof HTMLAnchorElement) {
+    formWa.href = buildWhatsappLink(values);
+  }
+
+  // Update each leadership WhatsApp icon to ask about the selected service
+  document.querySelectorAll('[data-wa-leader]').forEach((el) => {
+    if (!(el instanceof HTMLAnchorElement)) return;
+    const digits = el.getAttribute('data-wa-leader');
+    const leaderName = el.getAttribute('data-wa-leader-name');
+    if (digits) {
+      el.href = buildServiceWhatsappLink(
+        state.prefilledService,
+        digits,
+        leaderName || undefined
+      );
+    }
+  });
+}
 
 export function renderContactShortlist() {
   const box = document.getElementById('contact-shortlist-box');
@@ -37,29 +84,7 @@ export function renderContactShortlist() {
     }
   }
 
-  // Keep WhatsApp enquiry buttons synced with current service & shortlist
-  const waHref = buildWhatsappLink({
-    serviceType: state.prefilledService,
-    selectedDishes: state.shortlist,
-  });
-  const cardWa = document.getElementById('contact-card-wa-btn');
-  const formWa = document.getElementById('contact-form-wa-btn');
-  if (cardWa instanceof HTMLAnchorElement) cardWa.href = waHref;
-  if (formWa instanceof HTMLAnchorElement) formWa.href = waHref;
-}
-
-export function prefillContactService(serviceTitle) {
-  if (!serviceTitle) return;
-  state.prefilledService = serviceTitle;
-
-  const select = document.getElementById('enq-service');
-  if (select instanceof HTMLSelectElement) {
-    select.value = serviceTitle;
-  }
-
-  // Ensure the enquiry form is visible again if user had previously submitted
-  showContactForm();
-  renderContactShortlist();
+  syncContactWhatsappLinks();
 }
 
 export function showContactForm() {
@@ -127,73 +152,109 @@ function showThankYouCard(enquiry) {
 
 export function initContactSection() {
   const form = document.getElementById('contact-enquiry-form');
-  if (form instanceof HTMLFormElement) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(form);
+  if (!(form instanceof HTMLFormElement)) return;
 
-      const name = String(fd.get('name') || '').trim();
-      const phone = String(fd.get('phone') || '').trim();
-      const email = String(fd.get('email') || '').trim();
-      const serviceType = String(fd.get('serviceType') || state.prefilledService);
-      const eventDate = String(fd.get('eventDate') || '').trim() || 'Flexible';
-      const guestCount =
-        String(fd.get('guestCount') || '').trim() || 'To be discussed';
-      const message =
-        String(fd.get('message') || '').trim() ||
-        `Enquiry regarding ${serviceType} with Flavor Land Food Solutions.`;
-
-      if (name.length < 2) {
-        showContactError('Please enter your full name.');
-        return;
-      }
-      if (phone.replace(/\D/g, '').length < 10) {
-        showContactError('Please enter a valid 10-digit mobile number.');
-        return;
-      }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showContactError('Please enter a valid email address or leave it blank.');
-        return;
-      }
-
-      const now = new Date();
-      const createdAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
-        2,
-        '0'
-      )}-${String(now.getDate()).padStart(2, '0')} ${String(
-        now.getHours()
-      ).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-      const newEnquiry = {
-        id: `ENQ-${Math.floor(1042 + Math.random() * 8900)}`,
-        name,
-        phone,
-        email,
-        serviceType,
-        eventDate,
-        guestCount,
-        selectedDishes: [...state.shortlist],
-        message,
-        status: 'New',
-        createdAt,
-      };
-
-      state.enquiries = [newEnquiry, ...state.enquiries];
-      state.shortlist = [];
-      persistAll();
-
-      form.reset();
-      renderContactShortlist();
-      showThankYouCard(newEnquiry);
-    });
+  // Read ?service= query param when coming from services.html
+  const params = new URLSearchParams(window.location.search);
+  const requestedService = params.get('service');
+  if (requestedService) {
+    state.prefilledService = requestedService;
+    const select = document.getElementById('enq-service');
+    if (select instanceof HTMLSelectElement) {
+      const hasOpt = Array.from(select.options).some(
+        (opt) => opt.value === requestedService
+      );
+      if (hasOpt) select.value = requestedService;
+    }
   }
+
+  // Keep WhatsApp links dynamically updated as user edits form / selects service
+  form.addEventListener('input', syncContactWhatsappLinks);
+  form.addEventListener('change', syncContactWhatsappLinks);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+
+    const name = String(fd.get('name') || '').trim();
+    const phone = String(fd.get('phone') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const serviceType = String(fd.get('serviceType') || state.prefilledService);
+    const eventDate = String(fd.get('eventDate') || '').trim() || 'Flexible';
+    const guestCount =
+      String(fd.get('guestCount') || '').trim() || 'To be discussed';
+    const message =
+      String(fd.get('message') || '').trim() ||
+      `Enquiry regarding ${serviceType} with Flavor Land Food Solutions.`;
+
+    if (name.length < 2) {
+      showContactError('Please enter your full name.');
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      showContactError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showContactError('Please enter a valid email address or leave it blank.');
+      return;
+    }
+
+    const now = new Date();
+    const createdAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+      2,
+      '0'
+    )}-${String(now.getDate()).padStart(2, '0')} ${String(
+      now.getHours()
+    ).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+    const newEnquiry = {
+      id: `ENQ-${Math.floor(1042 + Math.random() * 8900)}`,
+      name,
+      phone,
+      email,
+      serviceType,
+      eventDate,
+      guestCount,
+      selectedDishes: [...state.shortlist],
+      message,
+      status: 'New',
+      createdAt,
+    };
+
+    state.enquiries = [newEnquiry, ...state.enquiries];
+    state.shortlist = [];
+    persistAll();
+
+    form.reset();
+    renderContactShortlist();
+    showThankYouCard(newEnquiry);
+  });
 
   document.addEventListener('click', (e) => {
     const target = e.target;
     if (!(target instanceof Element)) return;
 
-    if (target.closest('[data-action="reset-contact-form"]')) {
+    const dishBtn = target.closest('[data-toggle-dish]');
+    if (dishBtn) {
+      const dishName = dishBtn.getAttribute('data-toggle-dish');
+      if (!dishName) return;
+      state.shortlist = state.shortlist.filter((d) => d !== dishName);
+      persistShortlist();
+      renderContactShortlist();
+      return;
+    }
+
+    const actionEl = target.closest('[data-action]');
+    if (!actionEl) return;
+    const action = actionEl.getAttribute('data-action');
+
+    if (action === 'reset-contact-form') {
       showContactForm();
+    } else if (action === 'clear-shortlist') {
+      state.shortlist = [];
+      persistShortlist();
+      renderContactShortlist();
     }
   });
 

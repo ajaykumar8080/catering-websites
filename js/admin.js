@@ -319,10 +319,10 @@ export function renderAdminDashboard() {
   root.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--border-200);">
       <div>
-        <button type="button" class="btn-link-back" data-action="go-home">
+        <a href="/index.html" class="btn-link-back">
           ${ICONS.arrowLeft}
           <span>Back to Website</span>
-        </button>
+        </a>
         <h1 class="section-title" style="margin-top:0;">Administration Dashboard</h1>
         <p style="margin-top:4px;font-size:14px;color:var(--text-600);">
           Manage Flavor Land Food Solutions enquiries, food menu items, and catering services.

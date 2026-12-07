@@ -1,5 +1,6 @@
 // ==========================================================================
-// gallery.js — Full Event Gallery Filtering & Keyboard Lightbox
+// gallery.js — Full Event Gallery Page (gallery.html) & Lightbox
+// Opening the Lightbox pushes a history state so Mobile Back closes it first.
 // ==========================================================================
 
 import { GALLERY_ITEMS } from './data.js';
@@ -89,6 +90,15 @@ export function renderLightbox() {
   `;
 }
 
+function closeLightbox() {
+  if (state.lightboxIndex === null) return;
+  state.lightboxIndex = null;
+  renderLightbox();
+  if (window.history.state?.flOverlay === 'lightbox') {
+    window.history.back();
+  }
+}
+
 export function initGallerySection() {
   document.addEventListener('click', (e) => {
     const target = e.target;
@@ -108,8 +118,7 @@ export function initGallerySection() {
 
     if (target.closest('[data-action="close-lightbox"]')) {
       if (target.closest('[data-stop-prop]') && !target.closest('.hero-arrow')) return;
-      state.lightboxIndex = null;
-      renderLightbox();
+      closeLightbox();
       return;
     }
 
@@ -124,7 +133,15 @@ export function initGallerySection() {
 
     const openBtn = target.closest('[data-open-lightbox]');
     if (openBtn) {
+      const wasClosed = state.lightboxIndex === null;
       state.lightboxIndex = Number(openBtn.getAttribute('data-open-lightbox')) || 0;
+      if (wasClosed) {
+        try {
+          window.history.pushState({ flOverlay: 'lightbox' }, '', window.location.href);
+        } catch {
+          // Ignore history restrictions
+        }
+      }
       renderLightbox();
     }
   });
@@ -133,8 +150,7 @@ export function initGallerySection() {
     if (state.lightboxIndex === null) return;
     const items = getVisibleGalleryItems();
     if (e.key === 'Escape') {
-      state.lightboxIndex = null;
-      renderLightbox();
+      closeLightbox();
     } else if (e.key === 'ArrowRight') {
       state.lightboxIndex = (state.lightboxIndex + 1) % items.length;
       renderLightbox();
@@ -143,4 +159,6 @@ export function initGallerySection() {
       renderLightbox();
     }
   });
+
+  renderFullGalleryPage();
 }
