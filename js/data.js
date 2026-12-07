@@ -2,6 +2,8 @@
 // Flavor Land Food Solutions — Static & Initial Data Module (Vanilla JS)
 // ==========================================================================
 
+import { EXPANDED_MENU_CATALOG } from './menu-catalog.js';
+
 export const IMAGES = {
   heroBuffet: '/src/assets/images/hero_catering_buffet_1796456511190.jpg',
   corporateDining: '/src/assets/images/service_corporate_dining_1796456512865.jpg',
@@ -125,7 +127,13 @@ export const HOSPITALITY_QUOTES = [
   'When authentic flavors meet spotless hospitality, every meal becomes a celebration worth remembering.',
 ];
 
-export const CUISINES = ['South Indian', 'North Indian', 'Indian', 'Chinese'];
+export const CUISINES = [
+  'South Indian',
+  'North Indian',
+  'Indian',
+  'Chinese',
+  'Continental',
+];
 export const MEAL_CATEGORIES = [
   'Breakfast',
   'Lunch',
@@ -266,7 +274,7 @@ export const INITIAL_SERVICES = [
   },
 ];
 
-export const INITIAL_MENU_ITEMS = [
+const SIGNATURE_MENU_ITEMS = [
   // BREAKFAST
   { id: 'm-01', name: 'Soft Mallige Idli & Medu Vada', cuisine: 'South Indian', category: 'Breakfast', dietary: 'Veg', description: 'Steamed jasmine-soft idlis paired with crispy urad dal vada, tiffin sambar, and fresh coconut chutney.', available: true, signature: true },
   { id: 'm-02', name: 'Crispy Masala Dosa (Live Counter)', cuisine: 'South Indian', category: 'Breakfast', dietary: 'Veg', description: 'Golden fermented crepe filled with tempered potato-onion palya, served hot with red garlic and coconut chutneys.', available: true, signature: true },
@@ -325,6 +333,22 @@ export const INITIAL_MENU_ITEMS = [
   { id: 'm-50', name: 'Saffron Rasmalai', cuisine: 'North Indian', category: 'Desserts', dietary: 'Veg', description: 'Delicate cottage cheese patties soaked in chilled saffron-cardamom rabri with sliced almonds.', available: true },
   { id: 'm-51', name: 'Gajar Ka Halwa & Moong Dal Halwa', cuisine: 'North Indian', category: 'Desserts', dietary: 'Veg', description: 'Slow-cooked winter carrot and roasted lentil halwas rich with khoya, ghee, and roasted nuts.', available: true },
   { id: 'm-52', name: 'Live Ice Cream & Hot Brownie Counter', cuisine: 'Indian', category: 'Desserts', dietary: 'Veg', description: 'Assorted premium scoops (vanilla, butterscotch, tender coconut, chocolate) with warm fudge sauce and nuts.', available: true },
+];
+
+// Merge signature catering combos with the complete 1,340-item categorized catalog
+// while preventing duplicate dish names.
+const seenDishNames = new Set(
+  SIGNATURE_MENU_ITEMS.map((item) => item.name.trim().toLowerCase())
+);
+
+export const INITIAL_MENU_ITEMS = [
+  ...SIGNATURE_MENU_ITEMS,
+  ...EXPANDED_MENU_CATALOG.filter((item) => {
+    const key = item.name.trim().toLowerCase();
+    if (seenDishNames.has(key)) return false;
+    seenDishNames.add(key);
+    return true;
+  }),
 ];
 
 export const GALLERY_ITEMS = [

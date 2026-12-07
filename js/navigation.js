@@ -1,17 +1,61 @@
 // ==========================================================================
-// navigation.js — Multi-Page Mobile Drawer & Browser/Phone Back Protection
-// - Moving between HTML pages uses real browser history so Back returns step
-//   by step all the way to the Home page (index.html).
-// - Pressing Back closes open overlays (Gallery Lightbox, WhatsApp popup,
-//   Mobile menu) before leaving a page.
-// - On Home (index.html), Back returns smoothly to the top of Home and guards
-//   against accidentally closing the website until the user closes the tab/app.
+// navigation.js — Multi-Page Scroll Control, Mobile Drawer & Back Navigation
+// - Reloading ANY page always scrolls cleanly to the top (never jumping to
+//   #contact or retaining old scroll position).
+// - Clicking Home / Flavor Land logo on the Home page cleanly refreshes back
+//   to the top of Home.
+// - Subpage Back icon buttons step back through browser history to Home.
+// - Opening the Header mobile menu locks all background interaction until
+//   closed (via close button, backdrop tap, Escape, or Back button).
 // ==========================================================================
 
 import { ICONS, state } from './store.js';
+import { syncOverlayLock } from './overlay.js';
 import { closeWhatsappWidget } from './whatsapp-widget.js';
 
 let toastTimer = null;
+
+function isPageReload() {
+  try {
+    const entries = window.performance?.getEntriesByType?.('navigation');
+    if (entries && entries.length > 0 && entries[0].type === 'reload') {
+      return true;
+    }
+    // Legacy Safari/WebView fallback
+    if (window.performance?.navigation?.type === 1) {
+      return true;
+    }
+  } catch {
+    // Ignore performance API restrictions
+  }
+  return false;
+}
+
+function forceScrollTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  window.requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  });
+}
+
+function stripHashFromUrl() {
+  try {
+    const clean = window.location.pathname + window.location.search;
+    window.history.replaceState(window.history.state, '', clean);
+  } catch {
+    // Ignore history API restrictions
+  }
+}
+
+function scrollToContactCleanly() {
+  const contactEl = document.getElementById('contact');
+  if (contactEl) {
+    contactEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if (window.location.hash) {
+    stripHashFromUrl();
+  }
+}
 
 function showNavToast(message) {
   let el = document.getElementById('fl-nav-toast');
@@ -39,70 +83,199 @@ export function updateMobileDrawer() {
   }
   if (toggleBtn) {
     toggleBtn.setAttribute('aria-expanded', state.mobileOpen ? 'true' : 'false');
+    toggleBtn.setAttribute(
+      'aria-label',
+      state.mobileOpen ? 'Close navigation menu' : 'Open navigation menu'
+    );
     toggleBtn.innerHTML = state.mobileOpen ? ICONS.close : ICONS.menuBars;
+  }
+  syncOverlayLock(state.mobileOpen ? 'nav' : state.waWidgetOpen ? 'whatsapp' : null);
+}
+
+export function openMobileDrawer() {
+  if (state.mobileOpen) return;
+  if (state.waWidgetOpen) {
+    closeWhatsappWidget(true);
+  }
+  state.mobileOpen = true;
+  try {
+    window.history.pushState(
+      { flOverlay: 'mobile-nav' },
+      '',
+      window.location.pathname + window.location.search
+    );
+  } catch {
+    // Ignore history restrictions
+  }
+  updateMobileDrawer();
+}
+
+export function closeMobileDrawer(fromPopstate = false) {
+  if (!state.mobileOpen) return;
+  state.mobileOpen = false;
+  updateMobileDrawer();
+  if (!fromPopstate && window.history.state?.flOverlay === 'mobile-nav') {
+    window.history.back();
   }
 }
 
 export function initNavigation() {
   const page = state.view;
+  const reloaded = isPageReload();
 
-  // 1. Mobile drawer toggle & closing when a link is clicked
-  document.addEventListener('click', (e) => {
-    const target = e.target;
-    if (!(target instanceof Element)) return;
-
-    if (target.closest('#mobile-menu-toggle')) {
-      state.mobileOpen = !state.mobileOpen;
-      if (state.mobileOpen) {
-        try {
-          window.history.pushState({ flOverlay: 'mobile-nav' }, '', window.location.href);
-        } catch {
-          // Ignore history restrictions
-        }
-      }
-      updateMobileDrawer();
-      return;
+  // 1. Always control scroll restoration so reloads start cleanly at the top
+  try {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
     }
+  } catch {
+    // Ignore restrictions
+  }
 
-    if (state.mobileOpen && target.closest('#mobile-drawer a')) {
+  if (reloaded) {
+    // On ANY page reload, clear #hash (such as #contact) and jump to the top
+    if (window.location.hash) {
+      stripHashFromUrl();
+    }
+    forceScrollTop();
+    window.addEventListener('load', forceScrollTop, { once: true });
+  } else if (page === 'home' && window.location.hash === '#contact') {
+    // Cross-page jump to Contact Us: scroll there, then clean URL hash so future
+    // reloads land at the top of Home instead of jumping back to Contact Us.
+    window.requestAnimationFrame(() => {
+      scrollToContactCleanly();
+    });
+  } else if (!window.location.hash) {
+    forceScrollTop();
+  }
+
+  // Ensure bfcache restores never stay locked behind a stale overlay
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
       state.mobileOpen = false;
+      state.waWidgetOpen = false;
       updateMobileDrawer();
     }
   });
 
-  // 2. Set up clean browser/mobile Back navigation guards
+  // 2. Unified click handler for Mobile Drawer, Home refresh, Contact scroll & Back icon
+  document.addEventListener('click', (e) => {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+
+    // Header mobile menu toggle button
+    if (target.closest('#mobile-menu-toggle')) {
+      if (state.mobileOpen) closeMobileDrawer(false);
+      else openMobileDrawer();
+      return;
+    }
+
+    // Icon-only Back symbol on subpages
+    const backBtn = target.closest('[data-action="go-back"]');
+    if (backBtn) {
+      e.preventDefault();
+      if (state.mobileOpen) closeMobileDrawer(true);
+      const cameFromSameOrigin =
+        document.referrer &&
+        document.referrer.startsWith(window.location.origin) &&
+        window.history.length > 1;
+      if (cameFromSameOrigin) {
+        window.history.back();
+      } else {
+        window.location.href = '/index.html';
+      }
+      return;
+    }
+
+    // Intercept links to #contact while already on Home so URL never retains #contact
+    const link = target.closest('a[href]');
+    if (link instanceof HTMLAnchorElement) {
+      const rawHref = link.getAttribute('href') || '';
+
+      if (
+        page === 'home' &&
+        (rawHref === '#contact' || rawHref === '/index.html#contact')
+      ) {
+        e.preventDefault();
+        if (state.mobileOpen) closeMobileDrawer(false);
+        window.requestAnimationFrame(() => {
+          scrollToContactCleanly();
+        });
+        return;
+      }
+
+      // Clicking Home / Brand Logo while already on Home: refresh cleanly to top of Home
+      if (
+        page === 'home' &&
+        (rawHref === '/index.html' || rawHref === '/' || rawHref === 'index.html')
+      ) {
+        e.preventDefault();
+        if (state.mobileOpen) closeMobileDrawer(true);
+        stripHashFromUrl();
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        if (window.location.search) {
+          window.location.href = '/index.html';
+        } else {
+          window.location.reload();
+        }
+        return;
+      }
+
+      // Close mobile drawer when clicking any other navigation link inside it
+      if (state.mobileOpen && link.closest('#mobile-drawer')) {
+        state.mobileOpen = false;
+        updateMobileDrawer();
+      }
+    }
+  });
+
+  // 3. Close mobile menu on backdrop click, Escape key, or desktop viewport resize
+  window.addEventListener('fl:close-overlays', () => {
+    if (state.mobileOpen) {
+      closeMobileDrawer(false);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && state.mobileOpen) {
+      closeMobileDrawer(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768 && state.mobileOpen) {
+      closeMobileDrawer(false);
+    }
+  });
+
+  // 4. Set up clean browser/mobile Back navigation guards
   try {
+    const cleanUrl = window.location.pathname + window.location.search;
     if (page === 'home') {
-      // Establish a Home root sentinel so pressing Back at Home scrolls cleanly
-      // to top instead of unexpectedly closing the website.
       if (!window.history.state || !window.history.state.flHomeGuard) {
-        const cleanUrl = window.location.pathname + window.location.search + window.location.hash;
         window.history.replaceState({ flHomeRoot: true }, '', cleanUrl);
         window.history.pushState({ flHomeGuard: true }, '', cleanUrl);
       }
     } else {
-      // If user opened a subpage directly (no previous internal site page),
-      // seed a fallback state so pressing Back returns them to index.html (Home).
       const cameFromSameOrigin =
         document.referrer &&
         document.referrer.startsWith(window.location.origin) &&
         window.history.length > 1;
 
       if (!cameFromSameOrigin && !window.history.state?.flSubpageGuard) {
-        window.history.replaceState({ flGoHomeOnBack: true }, '', window.location.href);
-        window.history.pushState({ flSubpageGuard: true }, '', window.location.href);
+        window.history.replaceState({ flGoHomeOnBack: true }, '', cleanUrl);
+        window.history.pushState({ flSubpageGuard: true }, '', cleanUrl);
       }
     }
   } catch {
     // Ignore history API restrictions in sandboxed contexts
   }
 
-  // 3. Handle Mobile & Chrome Back button presses via popstate
+  // 5. Handle Mobile & Chrome Back button presses via popstate
   window.addEventListener('popstate', (e) => {
     // First priority: close Mobile menu if open
     if (state.mobileOpen) {
-      state.mobileOpen = false;
-      updateMobileDrawer();
+      closeMobileDrawer(true);
       return;
     }
 

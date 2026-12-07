@@ -10,7 +10,7 @@ import {
 } from './data.js';
 
 export const STORAGE_KEYS = {
-  menu: 'flavorland_menu_v1',
+  menu: 'flavorland_menu_v2',
   services: 'flavorland_services_v2',
   enquiries: 'flavorland_enquiries_v1',
   shortlist: 'flavorland_shortlist_v1',
@@ -108,6 +108,7 @@ export const state = {
   menuCuisine: 'All',
   menuDietary: 'All',
   menuSearch: '',
+  menuVisibleCount: 60,
 
   // Full Gallery page state
   galleryCategory: 'All',
@@ -117,6 +118,7 @@ export const state = {
   adminTab: 'enquiries',
   adminStatusFilter: 'All',
   adminMenuSearch: '',
+  adminMenuVisibleCount: 60,
   adminConfirmReset: false,
   adminMenuFormOpen: false,
   adminEditingMenuId: null,

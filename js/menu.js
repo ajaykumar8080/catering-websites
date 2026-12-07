@@ -1,10 +1,13 @@
 // ==========================================================================
 // menu.js — Full Food Menu Page (food-menu.html)
-// Supports URL ?category= filtering, search, and localStorage Quote Shortlist.
+// Supports URL ?category= filtering, live per-category dish counts, instant
+// search, smooth pagination for 1,380+ dishes, and localStorage Quote Shortlist.
 // ==========================================================================
 
 import { MEAL_CATEGORIES } from './data.js';
 import { ICONS, escapeHtml, persistShortlist, state } from './store.js';
+
+const PAGE_BATCH_SIZE = 60;
 
 export function renderFullMenuPage() {
   const container = document.getElementById('menu-items-container');
@@ -13,8 +16,8 @@ export function renderFullMenuPage() {
   const available = state.menuItems.filter((item) => item.available);
   const query = state.menuSearch.trim().toLowerCase();
 
-  const filtered = available.filter((item) => {
-    if (state.menuCategory !== 'All' && item.category !== state.menuCategory) return false;
+  // Compute live per-category counts respecting current cuisine, dietary & search filters
+  const baseMatches = available.filter((item) => {
     if (state.menuCuisine !== 'All' && item.cuisine !== state.menuCuisine) return false;
     if (state.menuDietary !== 'All' && item.dietary !== state.menuDietary) return false;
     if (
@@ -29,11 +32,31 @@ export function renderFullMenuPage() {
     return true;
   });
 
-  // Update active states for Meal, Cuisine, and Dietary filters
+  const catCounts = { All: baseMatches.length };
+  for (const cat of MEAL_CATEGORIES) catCounts[cat] = 0;
+  for (const item of baseMatches) {
+    if (catCounts[item.category] !== undefined) {
+      catCounts[item.category] += 1;
+    }
+  }
+
+  const filtered =
+    state.menuCategory === 'All'
+      ? baseMatches
+      : baseMatches.filter((item) => item.category === state.menuCategory);
+
+  const visibleItems = filtered.slice(0, state.menuVisibleCount);
+  const remainingCount = Math.max(0, filtered.length - visibleItems.length);
+
+  // Update active states & live counts for Meal Category tabs
   document.querySelectorAll('[data-menu-cat]').forEach((btn) => {
-    const active = btn.getAttribute('data-menu-cat') === state.menuCategory;
+    const cat = btn.getAttribute('data-menu-cat') || 'All';
+    const active = cat === state.menuCategory;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    const label = cat === 'All' ? 'All Meals' : cat;
+    const count = catCounts[cat] ?? 0;
+    btn.textContent = `${label} (${count})`;
   });
 
   document.querySelectorAll('[data-menu-cuisine]').forEach((btn) => {
@@ -57,7 +80,7 @@ export function renderFullMenuPage() {
 
   const countLabel = document.getElementById('menu-count-label');
   if (countLabel) {
-    countLabel.innerHTML = `Showing <strong style="color:var(--text-900);">${filtered.length}</strong> of ${available.length} catering dishes`;
+    countLabel.innerHTML = `Showing <strong style="color:var(--text-900);">${visibleItems.length}</strong> of <strong style="color:var(--text-900);">${filtered.length}</strong> matching dishes (${available.length} total)`;
   }
 
   const hasFilters =
@@ -108,7 +131,7 @@ export function renderFullMenuPage() {
 
   container.innerHTML = `
     <div class="menu-grid">
-      ${filtered
+      ${visibleItems
         .map((item) => {
           const isAdded = state.shortlist.includes(item.name);
           const isVeg = item.dietary === 'Veg';
@@ -146,6 +169,20 @@ export function renderFullMenuPage() {
         })
         .join('')}
     </div>
+    ${
+      remainingCount > 0
+        ? `
+          <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;">
+            <button type="button" class="btn btn-primary" data-action="load-more-menu">
+              Load More Dishes (${Math.min(PAGE_BATCH_SIZE, remainingCount)} more)
+            </button>
+            <button type="button" class="btn btn-outline" data-action="show-all-menu">
+              Show All ${filtered.length} Dishes
+            </button>
+          </div>
+        `
+        : ''
+    }
   `;
 }
 
@@ -164,6 +201,7 @@ export function initMenuSection() {
     const catBtn = target.closest('[data-menu-cat]');
     if (catBtn) {
       state.menuCategory = catBtn.getAttribute('data-menu-cat') || 'All';
+      state.menuVisibleCount = PAGE_BATCH_SIZE;
       renderFullMenuPage();
       return;
     }
@@ -171,6 +209,7 @@ export function initMenuSection() {
     const cuisineBtn = target.closest('[data-menu-cuisine]');
     if (cuisineBtn) {
       state.menuCuisine = cuisineBtn.getAttribute('data-menu-cuisine') || 'All';
+      state.menuVisibleCount = PAGE_BATCH_SIZE;
       renderFullMenuPage();
       return;
     }
@@ -178,6 +217,7 @@ export function initMenuSection() {
     const dietBtn = target.closest('[data-menu-diet]');
     if (dietBtn) {
       state.menuDietary = dietBtn.getAttribute('data-menu-diet') || 'All';
+      state.menuVisibleCount = PAGE_BATCH_SIZE;
       renderFullMenuPage();
       return;
     }
@@ -200,12 +240,20 @@ export function initMenuSection() {
 
     if (action === 'clear-menu-search') {
       state.menuSearch = '';
+      state.menuVisibleCount = PAGE_BATCH_SIZE;
       renderFullMenuPage();
     } else if (action === 'reset-menu-filters') {
       state.menuCategory = 'All';
       state.menuCuisine = 'All';
       state.menuDietary = 'All';
       state.menuSearch = '';
+      state.menuVisibleCount = PAGE_BATCH_SIZE;
+      renderFullMenuPage();
+    } else if (action === 'load-more-menu') {
+      state.menuVisibleCount += PAGE_BATCH_SIZE;
+      renderFullMenuPage();
+    } else if (action === 'show-all-menu') {
+      state.menuVisibleCount = state.menuItems.length;
       renderFullMenuPage();
     } else if (action === 'clear-shortlist') {
       state.shortlist = [];
@@ -218,6 +266,7 @@ export function initMenuSection() {
     const target = e.target;
     if (target instanceof HTMLInputElement && target.id === 'menu-search-input') {
       state.menuSearch = target.value;
+      state.menuVisibleCount = PAGE_BATCH_SIZE;
       renderFullMenuPage();
     }
   });

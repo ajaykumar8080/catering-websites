@@ -7,6 +7,7 @@ import { state } from './store.js';
 import { initNavigation } from './navigation.js';
 import { initWhatsappWidget } from './whatsapp-widget.js';
 import { initHeroSlideshow } from './hero.js';
+import { initBrandIntro } from './intro.js';
 import { renderFullServicesPage, syncCustomServicesToDOM } from './services.js';
 import { initMenuSection } from './menu.js';
 import { initGallerySection } from './gallery.js';
@@ -26,6 +27,7 @@ initWhatsappWidget();
 
 // Page-specific modules based on <body data-page="...">
 if (state.view === 'home') {
+  initBrandIntro();
   initHeroSlideshow();
   initContactSection();
 } else if (state.view === 'services') {

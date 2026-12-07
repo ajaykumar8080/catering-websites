@@ -208,6 +208,7 @@ export function renderAdminDashboard() {
             </thead>
             <tbody>
               ${filteredMenu
+                .slice(0, state.adminMenuVisibleCount)
                 .map(
                   (item) => `
                     <tr>
@@ -234,6 +235,16 @@ export function renderAdminDashboard() {
             </tbody>
           </table>
         </div>
+        ${
+          filteredMenu.length > state.adminMenuVisibleCount
+            ? `
+              <div style="padding:16px 20px;border-top:1px solid var(--border-200);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--surface-50);">
+                <span style="font-size:13px;color:var(--text-600);">Showing ${state.adminMenuVisibleCount} of ${filteredMenu.length} dishes</span>
+                <button type="button" class="btn btn-outline" data-action="load-more-admin-menu">Load 60 More</button>
+              </div>
+            `
+            : ''
+        }
       </section>
     `;
   } else {
@@ -319,9 +330,8 @@ export function renderAdminDashboard() {
   root.innerHTML = `
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:24px;border-bottom:1px solid var(--border-200);">
       <div>
-        <a href="/index.html" class="btn-link-back">
+        <a href="/index.html" class="btn-icon-back" data-action="go-back" aria-label="Go back" title="Back">
           ${ICONS.arrowLeft}
-          <span>Back to Website</span>
         </a>
         <h1 class="section-title" style="margin-top:0;">Administration Dashboard</h1>
         <p style="margin-top:4px;font-size:14px;color:var(--text-600);">
@@ -497,6 +507,9 @@ export function initAdminDashboard() {
     } else if (action === 'close-admin-service-form') {
       state.adminEditingServiceId = null;
       state.adminServiceFormOpen = false;
+      renderAdminDashboard();
+    } else if (action === 'load-more-admin-menu') {
+      state.adminMenuVisibleCount += 60;
       renderAdminDashboard();
     } else if (action === 'ask-reset-data') {
       state.adminConfirmReset = true;

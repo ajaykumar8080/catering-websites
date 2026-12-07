@@ -1,7 +1,8 @@
 // ==========================================================================
 // whatsapp-widget.js — Floating WhatsApp Quick-Chat Launcher (All Pages)
-// Displays the WhatsApp icon in the bottom-right corner; clicking it opens
-// a clean list of catering services so visitors can message directly on WhatsApp.
+// Displays the WhatsApp icon in the bottom-right corner; opening it locks all
+// background interaction until the user closes the popup, then restores normal
+// page usage cleanly.
 // ==========================================================================
 
 import { COMPANY_INFO } from './data.js';
@@ -11,6 +12,7 @@ import {
   escapeHtml,
   state,
 } from './store.js';
+import { syncOverlayLock } from './overlay.js';
 
 function renderWhatsappWidget() {
   const root = document.getElementById('whatsapp-widget-root');
@@ -22,11 +24,11 @@ function renderWhatsappWidget() {
   )}`;
 
   root.innerHTML = `
-    <div class="wa-widget" aria-live="polite">
+    <div class="wa-widget ${state.waWidgetOpen ? 'is-open' : ''}" aria-live="polite">
       ${
         state.waWidgetOpen
           ? `
-            <div class="wa-panel" role="dialog" aria-label="WhatsApp Catering Services Enquiry">
+            <div class="wa-panel" role="dialog" aria-modal="true" aria-label="WhatsApp Catering Services Enquiry">
               <div class="wa-panel-head">
                 <div class="wa-panel-brand">
                   <span class="wa-panel-avatar">${ICONS.whatsappLogo}</span>
@@ -90,14 +92,33 @@ function renderWhatsappWidget() {
       </button>
     </div>
   `;
+
+  syncOverlayLock(state.waWidgetOpen ? 'whatsapp' : state.mobileOpen ? 'nav' : null);
 }
 
 export function openWhatsappWidget(pushHistory = true) {
   if (state.waWidgetOpen) return;
+
+  // Ensure mobile header menu is closed before opening WhatsApp
+  if (state.mobileOpen) {
+    state.mobileOpen = false;
+    const drawer = document.getElementById('mobile-drawer');
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    if (drawer) drawer.classList.add('hidden');
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.innerHTML = ICONS.menuBars;
+    }
+  }
+
   state.waWidgetOpen = true;
   if (pushHistory) {
     try {
-      window.history.pushState({ flOverlay: 'whatsapp' }, '', window.location.href);
+      window.history.pushState(
+        { flOverlay: 'whatsapp' },
+        '',
+        window.location.pathname + window.location.search
+      );
     } catch {
       // Ignore history restrictions
     }
@@ -129,6 +150,13 @@ export function initWhatsappWidget() {
     } else if (action === 'open-wa-widget') {
       openWhatsappWidget(true);
     } else if (action === 'close-wa-widget') {
+      closeWhatsappWidget(false);
+    }
+  });
+
+  // Close when clicking the dimmed background overlay
+  window.addEventListener('fl:close-overlays', () => {
+    if (state.waWidgetOpen) {
       closeWhatsappWidget(false);
     }
   });
