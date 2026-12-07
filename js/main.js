@@ -10,6 +10,7 @@ import { initHeroSlideshow } from './hero.js';
 import { initBrandIntro } from './intro.js';
 import { renderFullServicesPage, syncCustomServicesToDOM } from './services.js';
 import { initMenuSection } from './menu.js';
+import { initEventPackagesPage } from './event-packages.js';
 import { initGallerySection } from './gallery.js';
 import { initContactSection } from './contact.js';
 import { initAdminDashboard, renderAdminDashboard } from './admin.js';
@@ -34,6 +35,8 @@ if (state.view === 'home') {
   renderFullServicesPage();
 } else if (state.view === 'menu') {
   initMenuSection();
+} else if (state.view === 'packages') {
+  initEventPackagesPage();
 } else if (state.view === 'gallery') {
   initGallerySection();
 } else if (state.view === 'admin') {

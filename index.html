@@ -183,6 +183,7 @@
         <nav class="nav-desktop" aria-label="Main navigation">
           <a href="/services.html" class="nav-link">Services</a>
           <a href="/food-menu.html" class="nav-link">Food Menu</a>
+          <a href="/event-packages.html" class="nav-link">Event Packages</a>
           <a href="/gallery.html" class="nav-link">Gallery</a>
           <a href="/about-us.html" class="nav-link">About Us</a>
           <a href="/admin.html" class="nav-link">Admin</a>
@@ -214,6 +215,7 @@
           <a href="/index.html" class="mobile-nav-link active">Home</a>
           <a href="/services.html" class="mobile-nav-link">Services</a>
           <a href="/food-menu.html" class="mobile-nav-link">Food Menu</a>
+          <a href="/event-packages.html" class="mobile-nav-link">Event Packages</a>
           <a href="/gallery.html" class="mobile-nav-link">Gallery</a>
           <a href="/about-us.html" class="mobile-nav-link">About Us</a>
           <a href="/admin.html" class="mobile-nav-link">Admin</a>
@@ -977,6 +979,14 @@
                     </div>
                   </div>
 
+                  <div>
+                    <label for="enq-location" class="field-label">Event Location / Venue Area (Optional)</label>
+                    <input id="enq-location" name="eventLocation" type="text" class="field-input" placeholder="e.g., Electronic City, Koramangala, Whitefield..." />
+                  </div>
+
+                  <!-- Selected Event Package Review Box (carried over automatically from event-packages.html) -->
+                  <div id="contact-package-review" class="contact-pkg-review hidden"></div>
+
                   <!-- Shortlisted Menu Dishes Box (carried over automatically from food-menu.html) -->
                   <div id="contact-shortlist-box" class="shortlist-box hidden">
                     <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: var(--text-900)">
@@ -1045,9 +1055,9 @@
                   Thank You!
                 </h3>
                 <p style="margin: 10px auto 0; max-width: 480px; font-size: 14px; color: var(--text-600); line-height: 1.6">
-                  We have received your catering enquiry for
+                  We have received your catering quotation enquiry for
                   <strong id="ty-service" style="color: var(--text-900)"></strong>.
-                  Our team will reach out shortly on
+                  Our team will review your requirements and reach out with a custom quote on
                   <span id="ty-phone" class="mono" style="color: var(--text-900)"></span>.
                 </p>
 
@@ -1128,6 +1138,7 @@
               <li><a href="/index.html" class="footer-link">Home</a></li>
               <li><a href="/services.html" class="footer-link">Our Services</a></li>
               <li><a href="/food-menu.html" class="footer-link">Food Menu</a></li>
+              <li><a href="/event-packages.html" class="footer-link">Event Packages</a></li>
               <li><a href="/gallery.html" class="footer-link">Event Gallery</a></li>
               <li><a href="/about-us.html" class="footer-link">About Us</a></li>
               <li><a href="#contact" class="footer-link">Contact Us</a></li>

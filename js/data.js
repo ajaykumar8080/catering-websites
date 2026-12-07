@@ -17,6 +17,16 @@ export const IMAGES = {
   southIndianMeals: '/src/assets/images/gallery_south_indian_meals_1796456516016.jpg',
   northIndianBiryani: '/src/assets/images/gallery_north_indian_biryani_1796456515690.jpg',
   hygieneKitchen: '/src/assets/images/gallery_hygiene_kitchen_1796456515261.jpg',
+  occasionHousewarming: '/src/assets/images/occasion_housewarming_feast_1796630751235.jpg',
+  occasionFestival: '/src/assets/images/occasion_festival_sweets_1796630751962.jpg',
+  occasionOnam: '/src/assets/images/occasion_onam_sadhya_1796630752890.jpg',
+  occasionKidsParty: '/src/assets/images/occasion_kids_party_spread_1796630754241.jpg',
+  occasionChristmasNewYear: '/src/assets/images/occasion_christmas_newyear_1796630754522.jpg',
+  occasionFamily: '/src/assets/images/occasion_family_gettogether_1796630756080.jpg',
+  occasionIftar: '/src/assets/images/occasion_iftar_ramadan_1796632250563.jpg',
+  occasionBachelor: '/src/assets/images/occasion_bachelor_party_1796632252033.jpg',
+  occasionEngagement: '/src/assets/images/occasion_engagement_buffet_1796632252028.jpg',
+  occasionBabyShower: '/src/assets/images/occasion_baby_shower_1796632253091.jpg',
 };
 
 export const COMPANY_INFO = {
