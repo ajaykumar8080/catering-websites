@@ -13,12 +13,13 @@ export function renderFullServicesPage() {
   const activeServices = state.services.filter((s) => s.active);
   grid.innerHTML = activeServices
     .map((srv) => {
+      const detailHref = srv.href || '/services.html';
       const enquireHref = `/index.html?service=${encodeURIComponent(srv.title)}#contact`;
       return `
         <article class="service-card">
-          <div class="card-media">
+          <a href="${escapeHtml(detailHref)}" class="card-media" aria-label="Explore ${escapeHtml(srv.title)}">
             <img src="${escapeHtml(srv.image || IMAGES.heroBuffet)}" alt="${escapeHtml(srv.title)}" referrerpolicy="no-referrer" />
-          </div>
+          </a>
           <div class="service-full-body">
             <div>
               <div class="meta-line">
@@ -26,7 +27,9 @@ export function renderFullServicesPage() {
                 <span aria-hidden="true">·</span>
                 <span class="truncate">${escapeHtml(srv.shortTag)}</span>
               </div>
-              <h2 class="service-title">${escapeHtml(srv.title)}</h2>
+              <h2 class="service-title">
+                <a href="${escapeHtml(detailHref)}">${escapeHtml(srv.title)}</a>
+              </h2>
               <p class="service-desc">${escapeHtml(srv.description)}</p>
               <ul class="check-list">
                 ${(srv.highlights || [])
@@ -43,7 +46,10 @@ export function renderFullServicesPage() {
             </div>
 
             <div class="card-footer-row">
-              <span class="capacity-text tabular-nums truncate">${escapeHtml(srv.capacity)}</span>
+              <a href="${escapeHtml(detailHref)}" class="link-action">
+                <span>View Details</span>
+                ${ICONS.arrowRight}
+              </a>
               <a href="${enquireHref}" class="link-action">
                 <span>Enquire</span>
                 ${ICONS.arrowUpRight}
@@ -56,8 +62,7 @@ export function renderFullServicesPage() {
     .join('');
 }
 
-// Sync Home preview cards, Footer list, and Contact dropdown ONLY when Admin edits services
-// (So manual HTML edits in index.html remain untouched by default!)
+// Sync Home preview cards and Contact dropdown ONLY when Admin edits services
 export function syncCustomServicesToDOM() {
   if (!state.servicesCustomized) return;
 
@@ -68,7 +73,7 @@ export function syncCustomServicesToDOM() {
     homeGrid.innerHTML = activeServices
       .map(
         (srv) => `
-          <a href="/services.html" class="service-card">
+          <a href="${escapeHtml(srv.href || '/services.html')}" class="service-card">
             <div class="card-media">
               <img src="${escapeHtml(srv.image || IMAGES.heroBuffet)}" alt="${escapeHtml(srv.title)}" referrerpolicy="no-referrer" />
             </div>
@@ -82,17 +87,6 @@ export function syncCustomServicesToDOM() {
             </div>
           </a>
         `
-      )
-      .join('');
-  }
-
-  const footerList = document.getElementById('footer-services-list');
-  if (footerList) {
-    footerList.innerHTML = activeServices
-      .slice(0, 7)
-      .map(
-        (srv) =>
-          `<li><a href="/services.html" class="footer-link">${escapeHtml(srv.title)}</a></li>`
       )
       .join('');
   }

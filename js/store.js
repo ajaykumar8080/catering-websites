@@ -5,23 +5,12 @@
 import {
   COMPANY_INFO,
   INITIAL_ENQUIRIES,
-  INITIAL_MENU_ITEMS,
   INITIAL_SERVICES,
 } from './data.js';
-import {
-  INITIAL_EVENT_PACKAGES,
-  INITIAL_OCCASIONS,
-} from './event-packages-data.js';
 
 export const STORAGE_KEYS = {
-  menu: 'flavorland_menu_v2',
-  services: 'flavorland_services_v2',
+  services: 'flavorland_services_v3',
   enquiries: 'flavorland_enquiries_v1',
-  shortlist: 'flavorland_shortlist_v1',
-  occasions: 'flavorland_occasions_v2',
-  packages: 'flavorland_packages_v2',
-  packageQuote: 'flavorland_package_quote_v1',
-  quotePackages: 'flavorland_quote_packages_v1',
 };
 
 // Safely escape user-provided text before inserting into HTML
@@ -60,14 +49,6 @@ export function saveStore(key, value) {
   }
 }
 
-export function removeStore(key) {
-  try {
-    localStorage.removeItem(key);
-  } catch {
-    // Ignore storage errors
-  }
-}
-
 // Reusable Inline SVG Icons
 export const ICONS = {
   arrowLeft:
@@ -81,9 +62,7 @@ export const ICONS = {
   plus:
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
   close:
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
-  search:
-    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
   phone:
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   whatsapp:
@@ -96,10 +75,6 @@ export const ICONS = {
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
   reset:
     '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
-  sliders:
-    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>',
-  star:
-    '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z"/></svg>',
   chevLeft:
     '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
   chevRight:
@@ -115,26 +90,13 @@ export const state = {
   waWidgetOpen: false,
 
   // Data persisted in localStorage
-  menuItems: loadStore(STORAGE_KEYS.menu, INITIAL_MENU_ITEMS),
   services: loadStore(STORAGE_KEYS.services, INITIAL_SERVICES),
   enquiries: loadStore(STORAGE_KEYS.enquiries, INITIAL_ENQUIRIES),
-  shortlist: loadStore(STORAGE_KEYS.shortlist, []),
-  occasions: loadStore(STORAGE_KEYS.occasions, INITIAL_OCCASIONS),
-  eventPackages: loadStore(STORAGE_KEYS.packages, INITIAL_EVENT_PACKAGES),
-  packageQuote: loadStore(STORAGE_KEYS.packageQuote, null),
-  quotePackages: loadStore(STORAGE_KEYS.quotePackages, []),
   servicesCustomized: hasStoredData(STORAGE_KEYS.services),
 
   // Contact state
   prefilledService: INITIAL_SERVICES[0].title,
   quoteIndex: 0,
-
-  // Full Menu page filters
-  menuCategory: 'All',
-  menuCuisine: 'All',
-  menuDietary: 'All',
-  menuSearch: '',
-  menuVisibleCount: 60,
 
   // Full Gallery page state
   galleryCategory: 'All',
@@ -143,56 +105,14 @@ export const state = {
   // Admin dashboard state
   adminTab: 'enquiries',
   adminStatusFilter: 'All',
-  adminMenuSearch: '',
-  adminMenuVisibleCount: 60,
   adminConfirmReset: false,
-  adminMenuFormOpen: false,
-  adminEditingMenuId: null,
   adminServiceFormOpen: false,
   adminEditingServiceId: null,
-  // Admin Event Packages & Occasions state
-  adminOccasionFormOpen: false,
-  adminEditingOccasionId: null,
-  adminPackageFormOpen: false,
-  adminEditingPackageId: null,
-  adminPackageOccasionFilter: 'All',
-  adminPackageDishSearch: '',
-  adminPackageDraftDishIds: [],
-  adminOccasionImageDataUrl: '',
-  adminPackageImageDataUrl: '',
 };
 
 export function persistAll() {
-  saveStore(STORAGE_KEYS.menu, state.menuItems);
   saveStore(STORAGE_KEYS.services, state.services);
   saveStore(STORAGE_KEYS.enquiries, state.enquiries);
-  saveStore(STORAGE_KEYS.shortlist, state.shortlist);
-  saveStore(STORAGE_KEYS.occasions, state.occasions);
-  saveStore(STORAGE_KEYS.packages, state.eventPackages);
-}
-
-export function persistShortlist() {
-  saveStore(STORAGE_KEYS.shortlist, state.shortlist);
-}
-
-export function persistPackageQuote(quoteObj) {
-  state.packageQuote = quoteObj;
-  if (quoteObj) {
-    saveStore(STORAGE_KEYS.packageQuote, quoteObj);
-  } else {
-    removeStore(STORAGE_KEYS.packageQuote);
-  }
-}
-
-export function persistQuotePackages(list) {
-  state.quotePackages = Array.isArray(list) ? list : [];
-  saveStore(STORAGE_KEYS.quotePackages, state.quotePackages);
-  // Keep latest packageQuote synced for single-package consumers
-  persistPackageQuote(
-    state.quotePackages.length > 0
-      ? state.quotePackages[state.quotePackages.length - 1]
-      : null
-  );
 }
 
 // Build a pre-filled WhatsApp enquiry link asking about a specific catering service
@@ -204,71 +124,25 @@ export function buildServiceWhatsappLink(serviceTitle, recipientDigits, recipien
   const lines = [
     greeting,
     `I would like to enquire about *${serviceTitle}* services.`,
-    'Please share your Veg / Non-Veg menu options, per-plate pricing, and availability.',
+    'Please share your service details, Veg / Non-Veg options, and quotation.',
   ];
   return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;
 }
 
-// Build a pre-filled WhatsApp enquiry link from Contact Form & Event Package details
+// Build a pre-filled WhatsApp enquiry link from Contact Form details
 export function buildWhatsappLink(data = {}, recipientDigits) {
   const digits = recipientDigits || COMPANY_INFO.primaryWhatsappDigits;
   const service = data.serviceType || state.prefilledService;
-  const quoteList =
-    Array.isArray(data.quotePackages) && data.quotePackages.length > 0
-      ? data.quotePackages
-      : state.quotePackages.length > 0
-        ? state.quotePackages
-        : data.packageQuote || state.packageQuote
-          ? [data.packageQuote || state.packageQuote]
-          : [];
-
-  const firstPkg = quoteList[0] || null;
-  const allDishNames =
-    data.selectedDishes && data.selectedDishes.length > 0
-      ? data.selectedDishes
-      : Array.from(
-          new Set(
-            quoteList.flatMap((q) =>
-              (q.dishEntries || []).length > 0
-                ? q.dishEntries.map((e) =>
-                    e.qty && e.qty > 1 ? `${e.name} (x${e.qty})` : e.name
-                  )
-                : q.dishNames || []
-            )
-          )
-        );
-
-  const packageSummaryLines = quoteList.map((q, idx) => {
-    const qtyCount = q.dishNames ? q.dishNames.length : 0;
-    const est = q.estimatedTotal ? ` · Est. ${q.estimatedTotal}` : '';
-    return `${idx + 1}. ${q.packageName} (${q.occasionName} · ${q.dietaryPreference} · ${q.guestCount} · ${qtyCount} dishes${est})`;
-  });
 
   const lines = [
     'Hello Flavor Land Food Solutions,',
-    quoteList.length > 1
-      ? `I would like a catering quotation for *${quoteList.length} Event Packages*:`
-      : firstPkg?.occasionName
-        ? `I would like a catering quotation for *${firstPkg.occasionName}* (${firstPkg.packageName || service}).`
-        : `I would like to enquire about *${service}* services.`,
-    ...packageSummaryLines,
+    `I would like to enquire about *${service}* services.`,
     data.name ? `Name: ${data.name}` : null,
     data.phone ? `Phone: ${data.phone}` : null,
-    firstPkg?.mealTypes?.length ? `Meal Type: ${firstPkg.mealTypes.join(', ')}` : null,
-    data.eventDate || firstPkg?.eventDate
-      ? `Event / Start Date: ${data.eventDate || firstPkg?.eventDate}`
-      : null,
-    data.eventLocation || firstPkg?.eventLocation
-      ? `Event Location: ${data.eventLocation || firstPkg?.eventLocation}`
-      : null,
-    data.guestCount || firstPkg?.guestCount
-      ? `Estimated Guests: ${data.guestCount || firstPkg?.guestCount}`
-      : null,
-    allDishNames.length > 0
-      ? `Selected Dishes (${allDishNames.length}): ${allDishNames.slice(0, 30).join(', ')}${allDishNames.length > 30 ? ` + ${allDishNames.length - 30} more` : ''}`
-      : null,
-    data.message ? `Details / Special Notes: ${data.message}` : null,
-    'Please share your menu review and catering quotation.',
+    data.eventDate ? `Event / Start Date: ${data.eventDate}` : null,
+    data.guestCount ? `Estimated Guests: ${data.guestCount}` : null,
+    data.message ? `Message / Comments: ${data.message}` : null,
+    'Please get in touch with details and a quotation.',
   ].filter(Boolean);
 
   return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join('\n'))}`;

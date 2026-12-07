@@ -1,5 +1,3 @@
-import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
@@ -7,11 +5,8 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [
-      react(),
-      tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // "/src/assets/images/..." still resolve in production builds. Do not remove.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -32,11 +27,23 @@ export default defineConfig(() => {
       rollupOptions: {
         input: {
           home: path.resolve(__dirname, 'index.html'),
-          services: path.resolve(__dirname, 'services.html'),
-          foodMenu: path.resolve(__dirname, 'food-menu.html'),
-          eventPackages: path.resolve(__dirname, 'event-packages.html'),
-          gallery: path.resolve(__dirname, 'gallery.html'),
           aboutUs: path.resolve(__dirname, 'about-us.html'),
+          ourTeam: path.resolve(__dirname, 'our-team.html'),
+          cookingMethods: path.resolve(__dirname, 'cooking-methods.html'),
+          healthAndSafety: path.resolve(__dirname, 'health-and-safety.html'),
+          protectiveEquipments: path.resolve(__dirname, 'protective-equipments.html'),
+          training: path.resolve(__dirname, 'training.html'),
+          policy: path.resolve(__dirname, 'policy.html'),
+          services: path.resolve(__dirname, 'services.html'),
+          schoolCollegeCatering: path.resolve(__dirname, 'school-college-catering.html'),
+          manufacturingIndustries: path.resolve(__dirname, 'manufacturing-industries.html'),
+          facilityManagement: path.resolve(__dirname, 'facility-management.html'),
+          outdoorCaterings: path.resolve(__dirname, 'outdoor-caterings.html'),
+          itSectors: path.resolve(__dirname, 'it-sectors.html'),
+          siteOperations: path.resolve(__dirname, 'site-operations.html'),
+          gallery: path.resolve(__dirname, 'gallery.html'),
+          clients: path.resolve(__dirname, 'clients.html'),
+          career: path.resolve(__dirname, 'career.html'),
           admin: path.resolve(__dirname, 'admin.html'),
         },
       },
