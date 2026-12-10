@@ -20,6 +20,12 @@ export const IMAGES = {
   kitchenPpe: '/src/assets/images/kitchen_ppe_safety_1796654326607.jpg',
   fiveSKitchen: '/src/assets/images/five_s_kitchen_floor_1796654330365.jpg',
   facilityPantry: '/src/assets/images/facility_pantry_management_1796654330794.jpg',
+  liveDosaCounter: '/src/assets/images/live_dosa_counter_1796901208334.jpg',
+  indoChineseWok: '/src/assets/images/indo_chinese_wok_1796901223185.jpg',
+  tandoorKebabs: '/src/assets/images/tandoor_kebabs_spread_1796901208718.jpg',
+  kitchenTrainingAudit: '/src/assets/images/kitchen_training_audit_1796901209198.jpg',
+  insulatedDispatch: '/src/assets/images/insulated_meal_dispatch_1796901213151.jpg',
+  cateringWorkflow: '/src/assets/images/catering_workflow_steps_1796913693372.jpg',
 };
 
 export const COMPANY_INFO = {
@@ -322,6 +328,51 @@ export const GALLERY_ITEMS = [
     caption:
       'Trained food-safety staff wearing hairnets, masks, and food-grade gloves verifying cooking core temperatures before dispatch.',
     image: IMAGES.kitchenPpe,
+  },
+  {
+    id: 'gal-11',
+    title: 'Live Masala Dosa & South Indian Tawa Counter',
+    category: 'Food & Cuisine',
+    eventMeta: 'Live Chef Counter · Corporate & Wedding Events',
+    caption:
+      'Uniformed chef preparing crisp golden dosas on a gleaming stainless tawa accompanied by freshly ground coconut chutney and aromatic sambar.',
+    image: IMAGES.liveDosaCounter,
+  },
+  {
+    id: 'gal-12',
+    title: 'Clay-Oven Tandoor & Copper Handi North Indian Spread',
+    category: 'Food & Cuisine',
+    eventMeta: 'Buffet Showcase · Tandoor & Curries',
+    caption:
+      'Char-grilled paneer tikka skewers, warm butter garlic naan, and copper handis of signature North Indian gravies prepared fresh for buffets.',
+    image: IMAGES.tandoorKebabs,
+  },
+  {
+    id: 'gal-13',
+    title: 'Indo-Chinese Live Wok & Hakka Noodle Station',
+    category: 'Food & Cuisine',
+    eventMeta: 'Multi-Cuisine Kitchen · Live Wok Tossing',
+    caption:
+      'Executive chefs tossing crisp seasonal vegetables and aromatic hakka noodles at high heat inside our stainless commercial kitchen.',
+    image: IMAGES.indoChineseWok,
+  },
+  {
+    id: 'gal-14',
+    title: 'Daily Staff Hygiene Briefing & Quality Training',
+    category: 'Kitchen & Hygiene',
+    eventMeta: 'Pre-Shift QA Audit · Electronic City Kitchen',
+    caption:
+      'Morning supervisor checklist briefing covering PPE readiness, food-safety logging, and guest service standards before every shift.',
+    image: IMAGES.kitchenTrainingAudit,
+  },
+  {
+    id: 'gal-15',
+    title: 'Insulated Thermal Dispatch & Gastronorm Packing Bay',
+    category: 'Kitchen & Hygiene',
+    eventMeta: 'On-Time Logistics · Electronic City & Bengaluru',
+    caption:
+      'Sanitized stainless gastronorm pans and thermal cambro boxes loaded on schedule so meals reach campuses piping hot.',
+    image: IMAGES.insulatedDispatch,
   },
 ];
 

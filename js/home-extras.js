@@ -158,3 +158,36 @@ export function initCareerForm() {
     confirmCard?.classList.remove('hidden');
   });
 }
+
+export function initLocationMap() {
+  const iframe = document.getElementById('flavorland-map-iframe');
+  const dirLink = document.getElementById('location-directions-link');
+  const buttons = document.querySelectorAll('.map-hub-btn[data-map-bbox]');
+
+  if (!(iframe instanceof HTMLIFrameElement) || buttons.length === 0) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const bbox = btn.getAttribute('data-map-bbox');
+      const marker = btn.getAttribute('data-map-marker');
+      const query = btn.getAttribute('data-map-query');
+      if (!bbox || !marker) return;
+
+      iframe.src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(
+        bbox
+      )}&layer=mapnik&marker=${encodeURIComponent(marker)}`;
+
+      if (dirLink instanceof HTMLAnchorElement && query) {
+        dirLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          query
+        )}`;
+      }
+
+      buttons.forEach((item) => {
+        const isCurrent = item === btn;
+        item.classList.toggle('active', isCurrent);
+        item.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+    });
+  });
+}

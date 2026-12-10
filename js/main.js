@@ -10,33 +10,48 @@ import { initNavigation } from './navigation.js';
 import { initWhatsappWidget } from './whatsapp-widget.js';
 import { initHeroSlideshow } from './hero.js';
 import { initBrandIntro } from './intro.js';
-import { initNewsEventsCarousel, initCareerForm } from './home-extras.js';
+import { initNewsEventsCarousel, initCareerForm, initLocationMap } from './home-extras.js';
 import { renderFullServicesPage, syncCustomServicesToDOM } from './services.js';
 import { initGallerySection } from './gallery.js';
 import { initContactSection } from './contact.js';
 import { initAdminDashboard, renderAdminDashboard } from './admin.js';
+import { initScrollAnimations } from './animations.js';
+
+const safeRun = (fn) => {
+  try {
+    fn();
+  } catch (err) {
+    console.error('[FlavorLand init]', err);
+  }
+};
+
+// 0. Ensure 2-second brand intro dismisses reliably on initial Home launch
+if (state.view === 'home') {
+  safeRun(initBrandIntro);
+}
 
 // 1. Render shared header (with dropdowns), mobile accordion drawer & corporate footer
-initSharedLayout();
+safeRun(initSharedLayout);
 
 // 2. Shared interactive modules across all pages
-initNavigation();
-syncCustomServicesToDOM();
-initWhatsappWidget();
+safeRun(initNavigation);
+safeRun(syncCustomServicesToDOM);
+safeRun(initWhatsappWidget);
+safeRun(initScrollAnimations);
 
 // 3. Page-specific modules based on <body data-page="...">
 if (state.view === 'home') {
-  initBrandIntro();
-  initHeroSlideshow();
-  initNewsEventsCarousel();
-  initContactSection();
+  safeRun(initHeroSlideshow);
+  safeRun(initNewsEventsCarousel);
+  safeRun(initContactSection);
+  safeRun(initLocationMap);
 } else if (state.view === 'services') {
-  renderFullServicesPage();
+  safeRun(renderFullServicesPage);
 } else if (state.view === 'gallery') {
-  initGallerySection();
+  safeRun(initGallerySection);
 } else if (state.view === 'career') {
-  initCareerForm();
+  safeRun(initCareerForm);
 } else if (state.view === 'admin') {
-  initAdminDashboard();
-  renderAdminDashboard();
+  safeRun(initAdminDashboard);
+  safeRun(renderAdminDashboard);
 }

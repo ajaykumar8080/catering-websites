@@ -40,6 +40,9 @@
         }
         if (!sessionStorage.getItem('flavorland_intro_shown')) {
           document.documentElement.classList.add('intro-active');
+          window.setTimeout(function () {
+            document.documentElement.classList.remove('intro-active');
+          }, 3500);
         }
       } catch (e) {}
     </script>
@@ -218,6 +221,39 @@
                 <div class="proof-value">FSSAI &amp; 5-S</div>
                 <div class="proof-label">Electronic City Phase 2, Bengaluru</div>
               </div>
+            </div>
+          </div>
+        </div>
+        <!-- Culinary Specialty Ticker Ribbon -->
+        <div class="culinary-ribbon" aria-label="Flavor Land culinary specialties">
+          <div class="culinary-ribbon-track">
+            <div class="culinary-ribbon-group">
+              <span>Authentic South Indian Banana-Leaf Feasts</span>
+              <span class="ribbon-sep" aria-hidden="true">&diams;</span>
+              <span>Live Masala Dosa &amp; Tawa Counters</span>
+              <span class="ribbon-sep" aria-hidden="true">&diams;</span>
+              <span>Royal Saffron Dum Biryani &amp; Clay Tandoor</span>
+              <span class="ribbon-sep" aria-hidden="true">&diams;</span>
+              <span>Indo-Chinese Live Wok Kitchen</span>
+              <span class="ribbon-sep" aria-hidden="true">&diams;</span>
+              <span>5-S Certified Electronic City Central Kitchen</span>
+              <span class="ribbon-sep" aria-hidden="true">&diams;</span>
+              <span>Farm-Direct Morning Produce &amp; HACCP Audits</span>
+              <span class="ribbon-sep" aria-hidden="true">&diams;</span>
+            </div>
+            <div class="culinary-ribbon-group" aria-hidden="true">
+              <span>Authentic South Indian Banana-Leaf Feasts</span>
+              <span class="ribbon-sep">&diams;</span>
+              <span>Live Masala Dosa &amp; Tawa Counters</span>
+              <span class="ribbon-sep">&diams;</span>
+              <span>Royal Saffron Dum Biryani &amp; Clay Tandoor</span>
+              <span class="ribbon-sep">&diams;</span>
+              <span>Indo-Chinese Live Wok Kitchen</span>
+              <span class="ribbon-sep">&diams;</span>
+              <span>5-S Certified Electronic City Central Kitchen</span>
+              <span class="ribbon-sep">&diams;</span>
+              <span>Farm-Direct Morning Produce &amp; HACCP Audits</span>
+              <span class="ribbon-sep">&diams;</span>
             </div>
           </div>
         </div>
@@ -594,9 +630,135 @@
       </section>
 
       <!-- -----------------------------------------------------------------
+           SECTION 6B: CULINARY KITCHENS & 4-STEP CATERING WORKFLOW (BEFORE CONTACT)
+           ----------------------------------------------------------------- -->
+      <section id="culinary-craft" class="section bg-white border-bottom culinary-craft-section">
+        <!-- Subtle ambient culinary herb line motif (decorative, pointer-events: none) -->
+        <svg class="culinary-ambient-leaf culinary-leaf-right" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <path d="M22 98C34 62 62 34 98 22C88 58 64 84 22 98Z" stroke="currentColor" stroke-width="1.6" />
+          <path d="M22 98C48 72 70 50 98 22" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M46 74L42 54M62 58L58 40M76 44L73 30" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+        </svg>
+
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div class="section-head-text">
+              <div class="culinary-kicker-row">
+                <span class="steam-motif" aria-hidden="true">
+                  <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+                    <path class="steam-line steam-line-1" d="M6 19C4.5 15.5 7.5 13 6 9.5C4.8 7 6.8 4.8 6 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <path class="steam-line steam-line-2" d="M12 19C10.5 15 13.5 12.5 12 8.5C10.8 6 12.8 3.8 12 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                    <path class="steam-line steam-line-3" d="M18 19C16.5 15.5 19.5 13 18 9.5C16.8 7 18.8 4.8 18 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </span>
+                <p class="kicker">Our Signature Kitchens</p>
+              </div>
+              <h2 class="section-title">Three Culinary Divisions Under One Hygienic Roof</h2>
+            </div>
+            <p class="section-subtitle">
+              Dedicated regional master chefs prepare authentic South Indian, North Indian, and
+              Indo-Chinese cuisine using fresh morning produce, zero artificial colours, and live counter service.
+            </p>
+          </div>
+
+          <div class="culinary-showcase-grid" data-reveal>
+            <article class="culinary-kitchen-card">
+              <div class="culinary-kitchen-media">
+                <img
+                  src="/src/assets/images/live_dosa_counter_1796901208334.jpg"
+                  alt="Chef preparing crisp golden masala dosa at a Flavor Land live counter"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="culinary-kitchen-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">01</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Live Tawa &amp; Traditional Meals</span>
+                </div>
+                <h3>South Indian Kitchen &amp; Live Dosa Counters</h3>
+                <p>
+                  Stone-ground batters, aromatic sambar, crisp vadas, filter coffee, and traditional
+                  banana-leaf spreads served piping hot for daily breakfasts and festive weddings.
+                </p>
+              </div>
+            </article>
+
+            <article class="culinary-kitchen-card">
+              <div class="culinary-kitchen-media">
+                <img
+                  src="/src/assets/images/tandoor_kebabs_spread_1796901208718.jpg"
+                  alt="Char-grilled paneer tikka skewers, butter garlic naan, and copper handis of North Indian curries"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="culinary-kitchen-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">02</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Clay Oven &amp; Royal Handis</span>
+                </div>
+                <h3>North Indian Tandoor &amp; Dum Biryani Bay</h3>
+                <p>
+                  Slow-cooked copper-handi gravies, saffron dum biryani, smoky clay-oven kebabs, and
+                  soft phulkas crafted with freshly roasted whole spices and balanced oil levels.
+                </p>
+              </div>
+            </article>
+
+            <article class="culinary-kitchen-card">
+              <div class="culinary-kitchen-media">
+                <img
+                  src="/src/assets/images/indo_chinese_wok_1796901223185.jpg"
+                  alt="Executive chef tossing fresh Indo-Chinese hakka noodles in a stainless steel wok"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="culinary-kitchen-body">
+                <div class="meta-line">
+                  <span class="mono meta-code">03</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>High-Flame Wok &amp; Fusion</span>
+                </div>
+                <h3>Indo-Chinese Live Wok &amp; Evening Stations</h3>
+                <p>
+                  Crisp seasonal vegetables, aromatic hakka noodles, Manchurian starters, and healthy
+                  campus snacks tossed fresh on high-flame stainless woks with zero synthetic boosters.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4-Step Seamless Catering Workflow -->
+          <div class="workflow-strip" data-reveal>
+            <div class="workflow-head">
+              <div>
+                <p class="kicker">How We Work</p>
+                <h3 class="workflow-title">From First Call to Piping-Hot Service in 4 Disciplined Steps</h3>
+              </div>
+              <a href="/cooking-methods.html" class="link-action">
+                <span>Explore Cooking Methods</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+
+            <figure class="workflow-visual-frame">
+              <img
+                src="/src/assets/images/catering_workflow_steps_1796913693372.jpg"
+                alt="Flavor Land 4-step catering workflow: 01 Site Visit and Tasting, 02 Custom Meal Calendar, 03 5-S Kitchen Prep, 04 Punctual Hot Service"
+                referrerpolicy="no-referrer"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
            SECTION 7: CONTACT US (DIRECT CALL + WHATSAPP + QUOTE FORM)
            ----------------------------------------------------------------- -->
-      <section id="contact" class="section bg-white">
+      <section id="contact" class="section bg-white border-bottom">
         <div class="container">
           <div class="section-head">
             <div class="section-head-text">
@@ -1025,6 +1187,245 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           SECTION 8: BENGALURU SERVICE CORRIDORS & FREQUENTLY ASKED QUESTIONS
+           ----------------------------------------------------------------- -->
+      <section id="service-areas-faq" class="section bg-surface post-contact-section">
+        <div class="container">
+          <div class="post-contact-grid">
+            <!-- Left: Bengaluru Dispatch Logistics & Service Corridors -->
+            <div class="corridor-card" data-reveal>
+              <div class="corridor-media">
+                <img
+                  src="/src/assets/images/insulated_meal_dispatch_1796901213151.jpg"
+                  alt="Flavor Land insulated thermal food dispatch bay ready for Electronic City and Bengaluru deliveries"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+              <div class="corridor-body">
+                <p class="kicker">Logistics &amp; Coverage</p>
+                <h2 class="corridor-title">Rapid Insulated Dispatch Across Bengaluru</h2>
+                <p class="corridor-desc">
+                  Strategically positioned in Electronic City Phase 2, our thermal cambro fleet
+                  reaches IT parks, manufacturing estates, campuses, and wedding venues on schedule
+                  with guaranteed hot-holding temperatures (&ge; 65&deg;C).
+                </p>
+
+                <div class="corridor-list">
+                  <div class="corridor-item">
+                    <strong>Electronic City Phase 1 &amp; 2</strong>
+                    <span>IT campuses, corporate cafeterias &amp; executive pantries</span>
+                  </div>
+                  <div class="corridor-item">
+                    <strong>Bommasandra, Jigani &amp; Hosur Road</strong>
+                    <span>24/7 three-shift industrial &amp; manufacturing canteens</span>
+                  </div>
+                  <div class="corridor-item">
+                    <strong>HSR Layout, ORR, Bellandur &amp; Whitefield</strong>
+                    <span>Daily tech park dining, townhalls &amp; outdoor events</span>
+                  </div>
+                </div>
+
+                <div class="corridor-actions">
+                  <a href="/site-operations.html" class="btn btn-primary">Inspect Site Operations</a>
+                  <a href="/clients.html" class="btn btn-outline">View Client Feedback</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Frequently Asked Questions Accordion -->
+            <div class="faq-panel" data-reveal>
+              <p class="kicker">Quick Answers</p>
+              <h2 class="section-title">Frequently Asked Questions</h2>
+              <p class="faq-intro">
+                Key operational answers for HR managers, workplace admins, and event hosts planning
+                a contract or celebration with Flavor Land Food Solutions.
+              </p>
+
+              <div class="faq-list">
+                <details class="faq-item" open>
+                  <summary class="faq-question">
+                    <span>Can we schedule a kitchen inspection and complimentary food tasting?</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    Yes. We welcome corporate HR teams, plant committees, school administrators, and
+                    wedding families to visit our Electronic City Phase 2 central kitchen and sample
+                    our South Indian, North Indian, and Indo-Chinese dishes before finalizing.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">
+                    <span>How do you maintain strict separation between Vegetarian and Non-Vegetarian food?</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    We operate completely segregated Veg and Non-Veg preparation bays with color-coded
+                    chopping boards, separate cooking vessels, dedicated chillers, and clearly labeled
+                    insulated dispatch boxes and serving counters.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">
+                    <span>What guest headcounts and shift schedules can Flavor Land support?</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    We serve gatherings starting from 50 guests up to 5,000+ daily corporate or event
+                    meals—including full A, B, and C (night) industrial canteen shifts, residential
+                    college hostels, and multi-day weddings.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">
+                    <span>Do you operate on-site client kitchens as well as central-kitchen delivery?</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    Yes. Depending on your facility infrastructure, we either deploy a full uniformed
+                    kitchen &amp; pantry team inside your campus or prepare meals at our 5-S central
+                    kitchen and deliver hot via sealed stainless gastronorm cambros.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-question">
+                    <span>How quickly can you start a new corporate contract or confirm an event booking?</span>
+                    <span class="faq-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="faq-answer">
+                    Corporate and industrial dining contracts can typically mobilize within 7 to 14
+                    days after menu and SLA sign-off. For outdoor events and celebrations, call or
+                    WhatsApp our leadership team directly for immediate date availability.
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           SECTION 9: CENTRAL KITCHEN LOCATION MAP (BEFORE FOOTER)
+           ----------------------------------------------------------------- -->
+      <section id="location-map" class="section bg-white border-top location-map-section" aria-label="Flavor Land Central Kitchen Location Map">
+        <div class="container">
+          <div class="section-head-sm" data-reveal>
+            <div class="section-head-text">
+              <p class="kicker">Location &amp; Service Map</p>
+              <h2 class="section-title">Visit Our Central Kitchen &amp; Bengaluru Dispatch Hubs</h2>
+            </div>
+            <a
+              id="location-directions-link"
+              href="https://www.google.com/maps/search/?api=1&query=Electronic+City+Phase+2,+Bengaluru,+Karnataka+560099"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline"
+            >
+              <span>Open in Google Maps</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="location-map-grid" data-reveal>
+            <div class="location-map-frame">
+              <iframe
+                id="flavorland-map-iframe"
+                title="Flavor Land Food Solutions Location Map — Electronic City Phase 2, Bengaluru"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=77.6620%2C12.8280%2C77.7020%2C12.8580&layer=mapnik&marker=12.8430%2C77.6820"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+
+            <aside class="location-info-card">
+              <p class="kicker">Central Kitchen HQ</p>
+              <h3 class="location-info-title">Flavor Land Food Solutions</h3>
+              <p class="location-address">
+                Plot No. 17, Reliable Prime City, Chikkanamangala Road,<br />
+                Electronic City Phase 2, Bengaluru &ndash; 560099
+              </p>
+
+              <div class="location-hubs-block">
+                <p class="location-hubs-label">Explore Service Corridors on Map</p>
+                <div class="map-hub-list" role="tablist" aria-label="Select Bengaluru corridor on map">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                    class="map-hub-btn active"
+                    data-map-bbox="77.6620,12.8280,77.7020,12.8580"
+                    data-map-marker="12.8430,77.6820"
+                    data-map-query="Electronic City Phase 2, Bengaluru, Karnataka 560099"
+                  >
+                    <span class="map-hub-dot" aria-hidden="true"></span>
+                    <span>
+                      <strong>Electronic City Phase 2 (HQ)</strong>
+                      <small>Central Kitchen &amp; IT Park Dining</small>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="map-hub-btn"
+                    data-map-bbox="77.6745,12.8015,77.7145,12.8315"
+                    data-map-marker="12.8165,77.6945"
+                    data-map-query="Bommasandra Industrial Area, Bengaluru, Karnataka"
+                  >
+                    <span class="map-hub-dot" aria-hidden="true"></span>
+                    <span>
+                      <strong>Bommasandra &amp; Jigani</strong>
+                      <small>24/7 Industrial Plant Canteens</small>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="map-hub-btn"
+                    data-map-bbox="77.6189,12.8966,77.6589,12.9266"
+                    data-map-marker="12.9116,77.6389"
+                    data-map-query="HSR Layout, Bengaluru, Karnataka"
+                  >
+                    <span class="map-hub-dot" aria-hidden="true"></span>
+                    <span>
+                      <strong>HSR Layout &amp; Outer Ring Road</strong>
+                      <small>Corporate Offices &amp; Outdoor Events</small>
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                    class="map-hub-btn"
+                    data-map-bbox="77.7299,12.9548,77.7699,12.9848"
+                    data-map-marker="12.9698,77.7499"
+                    data-map-query="Whitefield, Bengaluru, Karnataka"
+                  >
+                    <span class="map-hub-dot" aria-hidden="true"></span>
+                    <span>
+                      <strong>Whitefield Tech Corridor</strong>
+                      <small>Tech Campuses &amp; Grand Banquets</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="location-info-actions">
+                <a href="tel:+919356077913" class="btn btn-primary">Call Central Desk</a>
+                <a href="#contact" class="btn btn-outline">Schedule Kitchen Visit</a>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
