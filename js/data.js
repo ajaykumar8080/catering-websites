@@ -118,13 +118,15 @@ export const TEAM_MEMBERS = [
     designation: 'Director',
     phone: '+91-9356077913',
     whatsappDigits: '919356077913',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_9.18.27_PM_5467eca2.jpeg',
   },
   {
     id: 'team-2',
     name: 'Sk Hayath Basha',
-    designation: 'General Manager (GM)',
+    designation: 'GM',
     phone: '+91-8500557530',
     whatsappDigits: '918500557530',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_9.18.27_PM__1__fe52878c.jpeg',
   },
   {
     id: 'team-3',
@@ -132,6 +134,7 @@ export const TEAM_MEMBERS = [
     designation: 'Operation Head',
     phone: '+91-6281407293',
     whatsappDigits: '916281407293',
+    photo: '/assets/aistudio/WhatsApp_Image_2026-12-03_at_9.18.27_PM__2__5732f3ab.jpeg',
   },
 ];
 
